@@ -26,7 +26,8 @@ PLAN = ["First sound", "Mutes on the one", "Throws and the echo", "The Big Knob 
         "Riddims and patterns", "Playing an instrument", "Recording and capture", "Scenes", "Building a song", "Sounds",
         "A full dub, start to finish"]
 LINES = [("say", f"{HOST} says"), ("hands", "Your hands"), ("screen", "On the screen"), ("hear", "What you hear")]
-KEYS = {"say", "hands", "screen", "hear", "picture", "sound", "text", "do", "word"}
+FIELDS = {"say", "hands", "keys", "screen", "hear", "picture", "sound", "text", "do", "word", "include"}
+BLACK_AFTER = [1, 2, 3, 5, 6, 8, 9, 10, 12, 13, 15]   # the FM-1's 11 black keys, each by the white key on its left
 
 
 class Broken(Exception):
@@ -50,9 +51,13 @@ def read_lesson(folder):
             sections.append((line[3:].strip(), []))
             continue
         name, sep, value = line.partition(":")
-        if not sep or (sections and name not in KEYS):
+        if not sep or (sections and name not in FIELDS):
             raise Broken(f"lesson.md line {n}: not 'name: value': {line[:50]}")
-        if sections:
+        if name == "include":            # another file's lines, in place (lessons/NAME.md)
+            for more in (folder.parent / f"{value.strip()}.md").read_text(encoding="utf-8").splitlines():
+                a, _, b = more.partition(":")
+                sections[-1][1].append((a, b.strip()))
+        elif sections:
             sections[-1][1].append((name, value.strip()))
         else:
             head[name] = value.strip()
@@ -119,6 +124,26 @@ def sound(folder, value):
             f'src="media/{html.escape(name)}.mp3" aria-label="{label}"></audio></figure>')
 
 
+def keyboard(value):
+    """The 27 keys, with the ones to press filled in: 'White 4, White 5' or 'Black 1'."""
+    pressed = [x.strip() for x in value.split(",")]
+    known = {f"White {i}" for i in range(1, 17)} | {f"Black {i}" for i in range(1, 12)}
+    if set(pressed) - known:
+        raise Broken(f"keys: no such key: {', '.join(sorted(set(pressed) - known))}")
+    svg = ""
+    for i in range(1, 17):
+        on = f"White {i}" in pressed
+        svg += f'<rect class="w{" on" if on else ""}" x="{(i - 1) * 20 + 1}" y="1" width="18" height="70" rx="3"/>'
+        if on:
+            svg += f'<text x="{(i - 1) * 20 + 10}" y="64">{i}</text>'
+    for i, left in enumerate(BLACK_AFTER, 1):
+        on = f"Black {i}" in pressed
+        svg += f'<rect class="b{" on" if on else ""}" x="{left * 20 - 6}" y="1" width="12" height="42" rx="2"/>'
+        if on:
+            svg += f'<text class="small" x="{left * 20}" y="37">{i}</text>'
+    return f'<svg class="keys" viewBox="0 0 320 72" role="img" aria-label="Keys to press: {", ".join(pressed)}">{svg}</svg>'
+
+
 def section(folder, heading, fields):
     get = lambda k: [v for n, v in fields if n == k]
     pics = "".join(picture(folder, v) for v in get("picture"))
@@ -136,9 +161,12 @@ def section(folder, heading, fields):
         body += "<dl>" + "".join(f"<dt>{text(a.strip())}</dt><dd>{text(b.strip())}</dd>" for a, _, b in pairs) + "</dl>"
     for key, label in LINES:
         for v in get(key):
-            body += f'<div class="line {key}"><h3>{label}</h3><p>{text(v)}</p></div>'
+            drawn = "".join(keyboard(k) for k in get("keys")) if key == "hands" else ""
+            body += f'<div class="line {key}"><h3>{label}</h3><p>{text(v)}</p>{drawn}</div>'
     body += "".join(sound(folder, v) for v in get("sound"))
     shape = " has-picture" if pics else ""
+    if heading == "Start clean":        # folded away: only needed when the last player left things changed
+        return f'<details class="more"><summary>{title}</summary><div class="words">{body}</div></details>\n'
     return f'<section class="{kind}{shape}"><h2>{title}</h2><div class="words">{body}</div>{pics}</section>\n'
 
 
@@ -157,7 +185,7 @@ def page(title, body, up):
 """
 
 
-def lesson_page(folder, number, head, sections):
+def lesson_page(folder, number, head, sections, after):
     rel = json.loads((folder / "media" / "checked.json").read_text())["release"]
     top = f"""<header class="top"><p><a href="../">All lessons</a></p>
 <h1>Lesson {number}: {html.escape(head["title"])}</h1>
@@ -168,7 +196,7 @@ def lesson_page(folder, number, head, sections):
 <p><strong>Before this:</strong> {text(head["needs"])}</p><p><strong>You need:</strong> {text(head["bring"])}</p></section>
 """
     return page(f"Lesson {number}: {head['title']}", top + "".join(section(folder, h, f) for h, f in sections)
-                + "</main>\n", "../")
+                + after + "</main>\n", "../")
 
 
 def index_page(done):
@@ -199,13 +227,16 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "tools/site", OUT)
     (OUT / ".nojekyll").touch()
-    for folder in sorted((ROOT / "lessons").glob("[0-9][0-9]-*")):
+    folders = sorted((ROOT / "lessons").glob("[0-9][0-9]-*"))
+    for folder, following in zip(folders, folders[1:] + [None]):
         number = int(folder.name[:2])
+        after = (f'<p class="next"><a href="../{following.name}/">Next, lesson {number + 1}: '
+                 f'{html.escape(PLAN[number])}</a></p>\n' if following else "")
         try:
             head, sections = read_lesson(folder)
             if fm:
                 perform(folder, fm)
-            made = lesson_page(folder, number, head, sections)
+            made = lesson_page(folder, number, head, sections, after)
         except Broken as e:
             bad += 1
             print(f"BROKEN  {folder.name}: {e}")

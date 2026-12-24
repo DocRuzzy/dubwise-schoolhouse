@@ -25,7 +25,9 @@ Every step has these four lines, always in this order:
 | `screen` | What the screen shows | The close-up of the screen |
 | `hear` | What you hear | The sound, with the host quiet |
 
-A step can also have a `picture` and a `sound`. Both must come from `play.txt`.
+A step can also have a `picture` and a `sound`. Both must come from `play.txt`. `keys: White 4, White 5` draws the
+keyboard with those keys filled in. `include: clean-start` brings in lines that several lessons share, from
+`lessons/clean-start.md`.
 
 ```
 ## Step 2: Wake the band

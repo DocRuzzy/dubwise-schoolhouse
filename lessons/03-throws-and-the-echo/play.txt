@@ -1,0 +1,95 @@
+# Lesson 3, Throws and the echo: the lesson's steps, performed in the Dubwise simulator.
+# At 75 BPM a beat is 0.8 s and a bar is 3.2 s. The snare plays on beat 3, 1.6 s into each bar. White 10 is w9 here.
+wait 900
+listen
+# step 1: start the band and find the snare on three
+tap PLAY
+wait 1590
+expect ch2_db >-50
+wait 1570
+# step 2: White 10 down just before three (bar 2), through it, and up: the snare goes round in the echo
+wav 2-throw.wav
+wait 1360
+key w9 down 100
+wait 60
+said THROW SNARE
+expect eng.ch2.throw 1
+wait 280
+shot 2-throw.png
+wait 200
+key w9 up
+wait 30
+expect eng.ch2.throw 0
+# (the first repeat comes 0.6 s after the snare)
+wait 285
+expect echo_ret_db >-60
+wait 4160
+wavstop
+# step 3: miss on purpose: White 10 tapped on "one" (bar 5): the snare is silent, so nothing goes into the echo
+wait 3215
+key w9 down 100
+wait 100
+expect eng.ch2.throw 1
+expect ch2_db -120
+wait 100
+key w9 up
+# step 4: KNOB 2 right to about 5 s, then the same throw (bar 6): the repeats last longer
+wait 500
+turn K2 12
+wait 50
+said FB 5.2s
+shot 4-fb.png
+wait 1480
+wav 4-long.wav
+wait 1360
+key w9 down 100
+wait 500
+key w9 up
+wait 7500
+wavstop
+# step 5: mute the snare (White 2), then throw it (bar 10): only its echo is heard
+tapkey w1
+wait 3350
+expect eng.ch2.mute 1
+wav 5-ghost.wav
+wait 1360
+key w9 down 100
+wait 60
+expect eng.ch2.mute 1
+expect eng.ch2.throw 1
+wait 280
+shot 5-ghost.png
+wait 160
+key w9 up
+wait 365
+expect echo_ret_db >-60
+wait 7130
+wavstop
+# step 6: put things back: White 2, and KNOB 2 left to about 2 s
+tapkey w1
+wait 3300
+expect eng.ch2.mute 0
+turn K2 -12
+wait 50
+said FB 2.3s
+tap PLAY
+wait 4000
+# challenge: eight bars, the snare thrown in bars 4 and 8 only
+tap PLAY
+wav c-eight-bars.wav
+wait 11000
+key w9 down 100
+wait 500
+key w9 up
+wait 12300
+key w9 down 100
+wait 500
+key w9 up
+wait 1400
+tap PLAY
+wait 3000
+wavstop
+#wav 2-throw.wav peak<-1 rms>-45
+#wav 4-long.wav peak<-1 rms>-45
+#wav 5-ghost.wav peak<-1 rms>-45
+#wav c-eight-bars.wav peak<-1 rms>-45

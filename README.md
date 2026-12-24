@@ -3,7 +3,7 @@
 Lessons for [Dubwise FM](https://github.com/DocRuzzy/dubwise-fm), the reggae and dub groovebox firmware for the
 M-VAVE FM-1. They are written for a first-time owner who has never used a groovebox.
 
-**Where it stands:** the plan is approved. Lesson 1 is written as the sample for the format.
+**Where it stands:** the plan is approved. Lessons 1 to 3 are written.
 
 | Path | What it is |
 | --- | --- |

@@ -37,7 +37,7 @@ press SAVE
 tap REC
 release SAVE
 wait 50
-said CAPTURED
+said 2 NOTES
 tap PLAY
 wait 3000
 tap GLO

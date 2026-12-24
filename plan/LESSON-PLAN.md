@@ -116,8 +116,8 @@ change it, and swap A and B while the band plays.
 **Now you try:** pick a riddim you like. Make a B version of the kick with one extra hit. Play A for three bars and B for
 the fourth.
 
-**To watch in the writing:** choose the riddim first, then change steps. Browsing afterwards overwrites your changes,
-and undo may not bring them back ([finding 1](../FINDINGS.md)).
+**To watch in the writing:** choose the riddim first, then change steps. Browsing afterwards overwrites your changes. From
+the release after v0.11.0-beta, one undo brings them back ([finding 1](../FINDINGS.md)).
 
 ## 7. Playing an instrument
 
@@ -167,9 +167,10 @@ loop just one part with SECTION.
 **Now you try:** record sixteen bars. Mark where the dub begins, then loop only that part and play over it.
 
 **To watch in the writing:**
-- The firmware uses "capture" for two things: keeping notes (lesson 8) and recording a song (here). The lessons will say
-  "keep what you played" for the first and "record your dub" for the second.
-- Don't rewind while recording: it throws the take away ([finding 2](../FINDINGS.md)).
+- The lessons say "keep what you played" for the notes in lesson 8 and "record your dub" for the song here. From the
+  release after v0.11.0-beta the screen helps: it says KEPT for the notes and SONG CAPTURE for the song.
+- A rewind while recording starts the take again. From the release after v0.11.0-beta, undo brings the first take back
+  ([finding 2](../FINDINGS.md)). Lessons 7, 8 and 10 wait for that release, because it changes words on their screens.
 
 ## 11. Sounds
 

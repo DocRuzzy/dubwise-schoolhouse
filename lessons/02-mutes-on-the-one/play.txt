@@ -1,0 +1,108 @@
+# Lesson 2, Mutes on the one: the lesson's steps, performed in the Dubwise simulator.
+# At 75 BPM a beat is 0.8 s and a bar is 3.2 s. White 4 is w3 here (the script counts from 0).
+wait 900
+listen
+# step 1: start the band
+tap PLAY
+wait 1960
+expect t_playing 1
+# step 2: tap White 4 in the middle of a bar: it blinks, waits, and lands on the next one
+wav 2-bass-out.wav
+tapkey w3
+wait 200
+said MUTE BASS
+expect eng.ch4.mute 0
+expect led_w4 3
+shot 2-waiting.png
+wait 1000
+expect eng.ch4.mute 1
+wait 1900
+expect ch4_db <-60
+expect led_w4 1
+shot 2-landed.png
+wait 2400
+wavstop
+# step 3: tap it again: the bass is back on the next one
+wav 3-bass-back.wav
+wait 900
+tapkey w3
+wait 100
+expect eng.ch4.mute 1
+wait 3200
+expect eng.ch4.mute 0
+wait 5000
+wavstop
+# step 4: White 4, 5 and 6 in one bar: all three leave together, and only the drums are left
+wav 4-drums-only.wav
+tapkey w3
+wait 150
+tapkey w4
+wait 150
+tapkey w5
+wait 100
+expect led_w4 3
+expect led_w5 3
+expect led_w6 3
+wait 3300
+expect eng.ch4.mute 1
+expect eng.ch5.mute 1
+expect eng.ch6.mute 1
+expect eng.ch1.mute 0
+shot 4-drums-only.png
+# ... then back one at a time, a bar apart
+tapkey w3
+wait 3200
+expect eng.ch4.mute 0
+tapkey w4
+wait 3200
+expect eng.ch5.mute 0
+tapkey w5
+wait 3200
+expect eng.ch6.mute 0
+wait 3200
+wavstop
+# step 5: White 4 twice, quickly: a solo; twice again: everybody back
+wav 5-solo.wav
+tapkey w3
+wait 100
+tapkey w3
+wait 50
+said SOLO BASS
+wait 3300
+expect eng.ch4.solo 1
+expect eng.ch4.mute 0
+expect ch1_db -120
+expect ch5_db -120
+shot 5-solo.png
+wait 3200
+tapkey w3
+wait 100
+tapkey w3
+wait 3400
+expect eng.ch4.solo 0
+expect eng.ch4.mute 0
+wait 1500
+wavstop
+tap PLAY
+wait 1500
+# (the band is stopped between the steps and the challenge)
+# challenge: the bass out for exactly four bars (3 to 6), tapped in bars 2 and 6
+tap PLAY
+wav c-four-bars.wav
+wait 4760
+tapkey w3
+wait 1700
+expect eng.ch4.mute 1
+wait 11060
+expect eng.ch4.mute 1
+tapkey w3
+wait 1650
+expect eng.ch4.mute 0
+wait 6400
+wavstop
+tap PLAY
+#wav 2-bass-out.wav peak<-1 rms>-45
+#wav 3-bass-back.wav peak<-1 rms>-45
+#wav 4-drums-only.wav peak<-1 rms>-45
+#wav 5-solo.wav peak<-1 rms>-45
+#wav c-four-bars.wav peak<-1 rms>-45

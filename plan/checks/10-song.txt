@@ -1,0 +1,57 @@
+# Lesson 10: REC on the desk records the dub; markers on the black keys; HOME + LFO to LOOP, then SECTION
+wait 600
+listen
+tap REC
+wait 30
+said SONG CAPTURE ON
+tap PLAY
+wait 6000
+tapkey w3
+wait 6400
+tapkey w3
+wait 3000
+key w9 down 100
+wait 800
+key w9 up
+wait 9000
+tap PLAY
+wait 30
+tap REC
+wait 30
+expect ui.song.len 8
+tap HOME
+wait 30
+tapkey b0
+wait 30
+said MARKER INTRO AT BAR 1
+turn K1 2
+tapkey b3
+wait 30
+said MARKER DUB AT BAR 3
+turn K1 2
+tapkey b1
+wait 30
+said MARKER VERSE AT BAR 5
+tap HOME
+wait 30
+press HOME
+tap LFO
+tap LFO
+release HOME
+wait 30
+said SONG LOOP
+tap PLAY
+wait 7000
+expect song_bar 3
+expect eng.ch4.mute 1
+press HOME
+tap LFO
+release HOME
+wait 30
+said SONG SECTION
+wait 3200
+expect song_bar 4
+wait 3200
+expect song_bar 3
+wait 3200
+expect song_bar 4

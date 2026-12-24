@@ -1,0 +1,39 @@
+# Lesson 9: store two scenes on ARRANGE, swap them on the line, and step between them from the desk with PRESET
+wait 600
+listen
+tap HOME
+wait 30
+press SAVE
+tapkey w0
+release SAVE
+wait 30
+said SCENE 1 STORED
+tap HOME
+wait 30
+tapkey w4
+wait 400
+tapkey w5
+wait 30
+turn SELECT 3
+wait 30
+tap HOME
+wait 30
+press SAVE
+tapkey w1
+release SAVE
+wait 30
+said SCENE 2 STORED
+tap PLAY
+wait 500
+tapkey w0
+wait 3400
+expect eng.ch5.mute 0
+expect eng.hpf 0
+tapkey w1
+wait 3400
+expect eng.ch5.mute 1
+tap HOME
+wait 30
+turn PRESET -1
+wait 3400
+expect eng.ch5.mute 0

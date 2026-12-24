@@ -1,0 +1,47 @@
+# Lesson 12: a short dub with moves from lessons 2 to 5, recorded as a song (lesson 10), and it plays back
+wait 600
+listen
+tap REC
+tap PLAY
+wait 11500
+tapkey w3
+tapkey w5
+wait 3300
+expect eng.ch4.mute 1
+key w9 down 110
+wait 3200
+key w9 up
+turn SELECT 5 400
+turn SELECT -5 20
+tapkey w3
+wait 3300
+expect eng.ch4.mute 0
+tapkey b0
+wait 3000
+key b5 down 90 0
+wait 1000
+key b5 up
+wait 3000
+tap PLAY
+wait 100
+tap REC
+wait 100
+expect ui.song.len >8
+# it plays back: the bass drops where it was dropped
+press HOME
+tap LFO
+release HOME
+wait 30
+said SONG ONCE
+tap PLAY
+wait 15000
+expect eng.ch4.mute 1
+# the rewind, as a last flourish, with recording OFF (finding 2: with it on, the take is lost)
+press HOME
+tap PLAY
+release HOME
+wait 100
+said REWIND
+wait 5000
+expect t_playing 1
+expect ui.song.len >8

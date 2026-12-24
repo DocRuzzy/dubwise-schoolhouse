@@ -1,0 +1,43 @@
+# Lesson 11: a new patch on the bass; the lead to HORN with a section of 3RDS, played from its keys
+# (the learner's own recorded instrument is NOT checked here: sending it needs a computer and a real FM-1)
+wait 600
+listen
+turn ALGO 3
+wait 30
+expect focus 4
+tap EDIT
+wait 30
+turn PRESET 2
+wait 30
+said BASS STEPPERS
+tap HOME
+wait 30
+turn ALGO 3
+wait 30
+expect focus 7
+tap EDIT
+tap EDIT
+wait 30
+turn K1 3
+wait 30
+said INST HORN
+tap EDIT
+tap EDIT
+wait 30
+turn K1 2
+wait 30
+said SECTION 3RDS
+expect ui.v7.section 2
+tap HOME
+wait 30
+key w6 down
+wait 300
+tap REC
+wait 100
+key w6 up
+wait 100
+key w7 down 110
+wait 300
+expect ch7_db >-60
+expect sec_note1 >0
+key w7 up

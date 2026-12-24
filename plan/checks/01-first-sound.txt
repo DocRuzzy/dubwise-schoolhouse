@@ -1,0 +1,11 @@
+# Lesson 1, first sound: PLAY starts ONE DROP, PLAY again stops it
+wait 600
+tap PLAY
+wav check-01.wav
+wait 6000
+expect t_playing 1
+tap PLAY
+wait 60
+expect t_playing 0
+wavstop
+#wav check-01.wav peak<-1 rms>-45

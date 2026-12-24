@@ -1,0 +1,61 @@
+# Lesson 8: record a pass on the empty lead; undo it; keep an unrecorded phrase with SAVE + REC; keep the lot in slot 1
+wait 600
+listen
+key w6 down
+wait 300
+tap REC
+wait 100
+key w6 up
+tap PLAY
+wait 500
+tap REC
+wait 2900
+key w7 down 100
+wait 300
+key w7 up
+wait 500
+key w9 down 100
+wait 300
+key w9 up
+wait 5200
+expect recorded >1
+expect rec 0
+press HOME
+tap REC
+release HOME
+wait 50
+said UNDO
+key w7 down 100
+wait 300
+key w7 up
+wait 300
+key w8 down 100
+wait 300
+key w8 up
+wait 200
+press SAVE
+tap REC
+release SAVE
+wait 50
+said CAPTURED
+tap PLAY
+wait 3000
+tap GLO
+turn K1 -6
+wait 30
+said SAVE TO SLOT
+tap SAVE
+wait 500
+said SLOT 1
+# a new project leaves the slot alone
+turn K1 5
+wait 30
+said NEW PROJECT
+turn K2 1
+wait 300
+turn K2 1
+wait 300
+turn K1 -4
+wait 30
+said LOAD SLOT SLOT 1
+unsaid EMPTY

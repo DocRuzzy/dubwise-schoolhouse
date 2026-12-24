@@ -1,0 +1,40 @@
+# Lesson 6: choose a riddim (KNOB 4), change a step, copy A to B, swap A and B from the desk
+wait 600
+listen
+tap SEQ
+wait 30
+turn K4 1
+wait 600
+said RIDDIM ROCKERS
+turn K4 1
+wait 600
+said RIDDIM STEPPERS
+press HOME
+tap REC
+release HOME
+wait 50
+expect step1_5 0
+press SAVE
+tapkey w1
+release SAVE
+wait 30
+said COPIED
+press HOME
+tapkey w1
+release HOME
+wait 30
+expect ui.ch1.pat 1
+tapkey w2
+wait 30
+expect step1_3 2
+tap HOME
+tap PLAY
+wait 3000
+key w0 down
+wait 200
+turn PRESET -1
+wait 100
+key w0 up
+wait 3400
+expect eng.ch1.pat 0
+expect eng.ch1.mute 0

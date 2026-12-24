@@ -1,0 +1,21 @@
+# Lesson 2, mutes on the one: White 4 waits, then lands on the next bar line; tap twice for solo
+wait 600
+tap PLAY
+wait 1000
+tapkey w3
+wait 200
+expect eng.ch4.mute 0
+expect led_w4 3
+wait 2400
+expect eng.ch4.mute 1
+# the challenge: out for four bars, back on the line
+wait 9600
+expect eng.ch4.mute 1
+tapkey w3
+wait 3400
+expect eng.ch4.mute 0
+tapkey w3
+wait 60
+tapkey w3
+wait 3400
+expect eng.ch4.solo 1

@@ -1,0 +1,46 @@
+# Lesson 5: sirens (Blacks 6, 7), horn (Black 9, three blasts), drop to wet (Black 5), drum and bass (Black 11)
+wait 600
+listen
+tap PLAY
+wait 1000
+key b5 down 90 0
+wait 800
+expect ch8_db >-60
+key b5 up
+key b6 down 90 0
+wait 800
+expect ch8_db >-60
+key b6 up
+wait 300
+tapkey b8
+wait 1500
+expect shot_starts 3
+wait 4000
+key b4 down 100 100
+wait 60
+said DROP TO WET
+# nothing thrown: next to nothing to hear (finding 4)
+wait 200
+wav check-05-wet-empty.wav
+wait 3200
+wavstop
+key b4 up
+wait 3200
+key w9 down 100
+wait 100
+key b4 down 100 100
+wait 200
+wav check-05-wet-thrown.wav
+wait 3200
+wavstop
+key b4 up
+key w9 up
+key b10 down 100
+wait 60
+said DRUM AND BASS
+wav check-05-drum-bass.wav
+wait 3200
+wavstop
+key b10 up
+#wav check-05-wet-thrown.wav rms>-60
+#wav check-05-drum-bass.wav rms>-45

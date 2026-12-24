@@ -1,0 +1,19 @@
+# Lesson 4: four clicks of the Big Knob and back to OFF; Black 1 crashes the spring; with a throw held it adds spring
+wait 600
+tap PLAY
+wait 1000
+turn SELECT 4 800
+expect eng.hpf >0
+turn SELECT -4
+wait 30
+expect eng.hpf 0
+tapkey b0
+wait 100
+expect crashes 1
+key w9 down 100
+wait 100
+key b0 down 100 60
+wait 300
+key b0 up
+key w9 up
+expect crashes 1

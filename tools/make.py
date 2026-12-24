@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""Builds the Schoolhouse site, and checks every lesson against the Dubwise simulator while it does.
+
+  tools/make.py --fm PATH_TO_DUBWISE_FM    run each lesson's script, take its pictures and sounds, build the pages
+  tools/make.py                            build the pages only, from the pictures and sounds already taken
+
+Lessons are lessons/NN-name/lesson.md (what the learner reads) and play.txt (the same steps, in the simulator's script
+language). The site goes to docs/, ready for GitHub Pages. Needs Python 3.9 or later; --fm also needs git, ffmpeg and a
+simulator built with ./build.sh --host. A lesson stops the build if its script fails, if its steps and its script's
+steps don't match, or if it shows a picture or sound that its script didn't make.
+"""
+import argparse
+import html
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "docs"
+HOST = "Your host"          # the host's name goes here once his character sheet is approved
+PLAN = ["First sound", "Mutes on the one", "Throws and the echo", "The Big Knob and the spring", "The black keys",
+        "Riddims and patterns", "Playing an instrument", "Recording and capture", "Scenes", "Building a song", "Sounds",
+        "A full dub, start to finish"]
+LINES = [("say", f"{HOST} says"), ("hands", "Your hands"), ("screen", "On the screen"), ("hear", "What you hear")]
+KEYS = {"say", "hands", "screen", "hear", "picture", "sound", "text", "do", "word"}
+
+
+class Broken(Exception):
+    pass
+
+
+def text(s):
+    """Plain text to HTML: [PLAY] is a control on the FM-1, **so** is strong."""
+    s = html.escape(s, quote=False)
+    s = re.sub(r"\[([^\]]+)\]", r"<kbd>\1</kbd>", s)
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+
+
+def read_lesson(folder):
+    """lesson.md: 'name: value' lines at the top, then '## heading' sections of 'name: value' lines."""
+    head, sections = {}, []
+    for n, line in enumerate((folder / "lesson.md").read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        if line.startswith("## "):
+            sections.append((line[3:].strip(), []))
+            continue
+        name, sep, value = line.partition(":")
+        if not sep or (sections and name not in KEYS):
+            raise Broken(f"lesson.md line {n}: not 'name: value': {line[:50]}")
+        if sections:
+            sections[-1][1].append((name, value.strip()))
+        else:
+            head[name] = value.strip()
+    steps = [h for h, _ in sections if h.startswith("Step ")]
+    if [int(re.match(r"Step (\d+):", h).group(1)) for h in steps] != list(range(1, len(steps) + 1)):
+        raise Broken("lesson.md: the steps aren't numbered 1, 2, 3 ...")
+    for h, fields in sections:
+        if h.startswith("Step ") and {k for k, _ in LINES} - {k for k, _ in fields}:
+            raise Broken(f"lesson.md: '{h}' needs say, hands, screen and hear")
+    in_script = re.findall(r"^# step (\d+)\b", (folder / "play.txt").read_text(encoding="utf-8"), re.M)
+    if [int(x) for x in in_script] != list(range(1, len(steps) + 1)):
+        raise Broken(f"play.txt marks steps {in_script}, lesson.md has {len(steps)}")
+    return head, sections
+
+
+def release(fm):
+    """The Dubwise release the simulator was built from: its tag, or a stop if the checkout isn't at a release."""
+    r = subprocess.run(["git", "-C", str(fm), "describe", "--tags", "--exact-match"], capture_output=True, text=True)
+    if r.returncode:
+        raise Broken(f"{fm} isn't checked out at a Dubwise release")
+    return r.stdout.strip()
+
+
+def perform(folder, fm):
+    """Runs play.txt in the simulator, then its #wav checks; new pictures and sounds replace the lesson's media/."""
+    script = folder / "play.txt"
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        r = subprocess.run([str(fm / "app/build/host/dubwise_host"), str(script), str(tmp)],
+                           capture_output=True, text=True)
+        fails = [x for x in r.stdout.splitlines() if x.startswith("FAIL")]
+        for name, checks in re.findall(r"^#wav (\S+) (.+)$", script.read_text(encoding="utf-8"), re.M):
+            w = subprocess.run([sys.executable, "-I", str(fm / "tests/wavstat.py"), str(tmp / name), *checks.split()],
+                               capture_output=True, text=True)
+            if w.returncode:
+                fails.append(f"FAIL sound {name}: {w.stdout.strip()} {w.stderr.strip()}")
+        if r.returncode or fails:
+            raise Broken("the simulator says no:\n  " + "\n  ".join(fails or [r.stdout[-400:] + r.stderr[-400:]]))
+        media = folder / "media"
+        shutil.rmtree(media, ignore_errors=True)
+        media.mkdir()
+        for f in sorted(tmp.glob("*.png")):
+            subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), str(media / f.name)], check=True)   # (compressed)
+        for f in sorted(tmp.glob("*.wav")):
+            subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-map_metadata", "-1", "-b:a", "160k",
+                            str(media / (f.stem + ".mp3"))], check=True)
+        (media / "checked.json").write_text(json.dumps({"release": release(fm)}) + "\n")
+
+
+def picture(folder, value):
+    name, _, alt = (x.strip() for x in value.partition("|"))
+    if not (folder / "media" / name).exists():
+        raise Broken(f"no picture {name}: does play.txt take it?")
+    return (f'<img class="screen" src="media/{html.escape(name)}" width="240" height="240" '
+            f'alt="{html.escape(alt)}">')
+
+
+def sound(folder, value):
+    name, _, words = (x.strip() for x in value.partition("|"))
+    if not (folder / "media" / f"{name}.mp3").exists():
+        raise Broken(f"no sound {name}: does play.txt record it?")
+    label = html.escape(words)
+    return (f'<figure class="sound"><figcaption>{label}</figcaption><audio controls preload="none" '
+            f'src="media/{html.escape(name)}.mp3" aria-label="{label}"></audio></figure>')
+
+
+def section(folder, heading, fields):
+    get = lambda k: [v for n, v in fields if n == k]
+    pics = "".join(picture(folder, v) for v in get("picture"))
+    kind, title = "more", html.escape(heading)
+    m = re.match(r"Step (\d+): (.+)", heading)
+    if m:
+        kind, title = "step", f'<span class="n">{m[1]}</span> {html.escape(m[2])}'
+    elif heading == "Now you try":
+        kind = "try"
+    body = "".join(f"<p>{text(v)}</p>" for v in get("text"))
+    if get("do"):
+        body += "<ol>" + "".join(f"<li>{text(v)}</li>" for v in get("do")) + "</ol>"
+    if get("word"):
+        pairs = [v.partition("|") for v in get("word")]
+        body += "<dl>" + "".join(f"<dt>{text(a.strip())}</dt><dd>{text(b.strip())}</dd>" for a, _, b in pairs) + "</dl>"
+    for key, label in LINES:
+        for v in get(key):
+            body += f'<div class="line {key}"><h3>{label}</h3><p>{text(v)}</p></div>'
+    body += "".join(sound(folder, v) for v in get("sound"))
+    shape = " has-picture" if pics else ""
+    return f'<section class="{kind}{shape}"><h2>{title}</h2><div class="words">{body}</div>{pics}</section>\n'
+
+
+def page(title, body, up):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<link rel="stylesheet" href="{up}style.css">
+</head>
+<body>
+{body}</body>
+</html>
+"""
+
+
+def lesson_page(folder, number, head, sections):
+    rel = json.loads((folder / "media" / "checked.json").read_text())["release"]
+    top = f"""<header class="top"><p><a href="../">All lessons</a></p>
+<h1>Lesson {number}: {html.escape(head["title"])}</h1>
+<p class="idea">{text(head["idea"])}</p>
+<p class="checked">Checked against Dubwise {html.escape(rel)}, in the simulator.</p></header>
+<main>
+<section class="start"><p><strong>At the end you can</strong> {text(head["can"])}.</p>
+<p><strong>Before this:</strong> {text(head["needs"])}</p><p><strong>You need:</strong> {text(head["bring"])}</p></section>
+"""
+    return page(f"Lesson {number}: {head['title']}", top + "".join(section(folder, h, f) for h, f in sections)
+                + "</main>\n", "../")
+
+
+def index_page(done):
+    rows = ""
+    for n, name in enumerate(PLAN, 1):
+        if n in done:
+            slug, head = done[n]
+            rows += f'<li><a href="{slug}/">{html.escape(head["title"])}</a><span>{text(head["idea"])}</span></li>\n'
+        else:
+            rows += f'<li class="later">{html.escape(name)}<span>Not written yet</span></li>\n'
+    return page("Dubwise Schoolhouse", f"""<header class="top"><h1>Dubwise Schoolhouse</h1>
+<p class="idea">Learn to play dub on the FM-1, one small idea at a time. You don't need to know anything yet.</p></header>
+<main><ol class="lessons">
+{rows}</ol>
+<section class="more"><h2>No FM-1 yet?</h2><div class="words"><p>You can follow along in
+<a href="https://docruzzy.github.io/dubwise-fm/emu/">the browser version of Dubwise</a>. It's the same instrument, played
+with a mouse, a touch screen or your computer's keyboard.</p>
+<p>Got an FM-1 without Dubwise? <a href="https://docruzzy.github.io/dubwise-fm/install/">Install it from your browser</a>.</p>
+</div></section></main>
+""", "")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--fm", type=Path, help="a dubwise-fm checkout at a release, with its simulator built")
+    fm = ap.parse_args().fm
+    done, bad = {}, 0
+    shutil.rmtree(OUT, ignore_errors=True)
+    shutil.copytree(ROOT / "tools/site", OUT)
+    (OUT / ".nojekyll").touch()
+    for folder in sorted((ROOT / "lessons").glob("[0-9][0-9]-*")):
+        number = int(folder.name[:2])
+        try:
+            head, sections = read_lesson(folder)
+            if fm:
+                perform(folder, fm)
+            made = lesson_page(folder, number, head, sections)
+        except Broken as e:
+            bad += 1
+            print(f"BROKEN  {folder.name}: {e}")
+            continue
+        (OUT / folder.name).mkdir()
+        (OUT / folder.name / "index.html").write_text(made, encoding="utf-8")
+        shutil.copytree(folder / "media", OUT / folder.name / "media", ignore=shutil.ignore_patterns("*.json"))
+        done[number] = (folder.name, head)
+        print(f"ok      {folder.name}" + (" (performed in the simulator)" if fm else " (pages only)"))
+    (OUT / "index.html").write_text(index_page(done), encoding="utf-8")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,91 @@
+# Lesson 1, First sound: the lesson's steps, performed in the Dubwise simulator.
+# Each "# step N" matches step N in lesson.md. At 75 BPM a beat is 0.8 s and a bar is 3.2 s.
+wait 900
+listen
+# step 1: look at the resting screen
+expect t_playing 0
+expect ui.tempo 750
+shot 1-resting.png
+# step 2: tap PLAY; the band starts when PLAY is let go
+press PLAY
+wait 300
+expect t_playing 0
+release PLAY
+wait 60
+expect t_playing 1
+said PLAY
+# the simulator's MASTER starts half way up (2048 of 4096)
+# step 3: turn MASTER down, then up
+wait 1500
+wav 3-master.wav
+wait 1000
+master 1500
+master 1000
+master 600
+wait 3000
+master 1000
+master 1500
+master 2048
+wait 3000
+wavstop
+# step 4: the big hit on beat 3 (bar 4's: 9.6 s + 1.6 s after the start)
+wait 2430
+expect ch1_db >-40
+expect ch2_db >-50
+shot 4-beat-three.png
+# step 5: the lead and the vox have nothing to play yet
+expect ch7_db -120
+expect ch8_db -120
+# step 6: the bar counter (bar 5)
+wait 2400
+shot 6-bar-counter.png
+expect ch7_db -120
+expect ch8_db -120
+wait 3000
+expect t_playing 1
+# step 7: tap PLAY to stop
+wav 7-stop.wav
+wait 1700
+tap PLAY
+wait 30
+expect t_playing 0
+said STOP
+shot 7-stopped.png
+wait 2000
+wavstop
+#wav 2-band.wav peak<-1 rms>-45
+#wav 3-master.wav peak<-1
+#wav 7-stop.wav peak<-1 tail<-60
+# (this run is also step 2's sound clip: 2-band)
+# challenge: start, and stop as bar 5 arrives (4 bars: 12.8 s)
+wait 1000
+wav 2-band.wav
+tap PLAY
+wait 12700
+expect t_playing 1
+shot c-bar-four.png
+tap PLAY
+wait 60
+expect t_playing 0
+wait 1500
+wavstop
+# clean start: a project somebody has changed, put back with NEW PROJECT
+tapkey w3
+wait 100
+expect eng.ch4.mute 1
+tap GLO
+wait 50
+turn K1 -1
+wait 50
+said NEW PROJECT
+shot x-new-project.png
+turn K2 1
+wait 300
+said AGAIN TO CONFIRM
+turn K2 1
+wait 300
+said ONE DROP, 75 BPM
+expect eng.ch4.mute 0
+tap HOME
+wait 50
+expect page 0

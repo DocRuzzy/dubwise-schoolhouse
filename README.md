@@ -11,5 +11,3 @@ M-VAVE FM-1. They are written for a first-time owner who has never used a groove
 | `plan/checks/` | Simulator scripts that try each lesson's main moves, and `run.sh` to run them all |
 | `FINDINGS.md` | What the lessons showed to be confusing or wrong in Dubwise |
 | `host/` | The host character: his picture and notes (to come) |
-
-The plan, the checks and the findings arrive with the plan's pull request.

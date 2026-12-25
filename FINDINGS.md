@@ -6,8 +6,8 @@ dubwise-fm. Nothing here has been changed there.
 Findings 1 to 8 were seen in the simulator on **v0.11.0-beta**, not on a real FM-1.
 
 The answers are in dubwise-fm's `docs/schoolhouse-questions.md` (2026-12-24). "Fixed" below means fixed in v0.11.2-beta.
-Findings 9 to 17 came later, on v0.11.2-beta. Findings 11 and 13 have been taken to dubwise-fm
-(questions 8 and 9 there), and the others haven't.
+Findings 9 to 17 came later, on v0.11.2-beta. Findings 11, 13 and 17 have been taken to dubwise-fm
+(questions 8, 9 and 10 there), and the others haven't. 11 and 13 are fixed there, for the release after v0.11.2-beta.
 
 ## Behaviour
 
@@ -157,8 +157,8 @@ On LEAD BANK 1, the value MELODICA touches the next value, so it reads MELODICA6
 
 ### 17. While a song plays back, the screen says mutes are CUED that never land
 
-- **Do this:** record a song that starts with channels 5 and 6 muted, brings them in at bar 5, and ends with them muted
-  again. Choose ONCE and press PLAY.
+- **Do this:** store two scenes, one without channels 5 and 6. Record a song that starts on that scene, calls the other
+  at bar 5, and ends on the first again. Choose ONCE and press PLAY. (With mutes tapped by hand it's fine.)
 - **Expected:** from bar 5 the screen shows the desk as it sounds.
 - **Happens:** the sound is right, but whenever the song differs from the desk you left, the screen says CUED 5 6, LANDS
   IN 1 BAR, with boxes 5 and 6 flashing, bar after bar. Nothing is cued, and nothing lands.

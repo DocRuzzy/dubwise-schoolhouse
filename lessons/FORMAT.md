@@ -29,6 +29,9 @@ A step can also have a `picture` and a `sound`. Both must come from `play.txt`. 
 keyboard with those keys filled in. `include: clean-start` brings in lines that several lessons share, from
 `lessons/clean-start.md`.
 
+`bar` lines, usually in **Now you try**, draw a chart of what to do on each beat. Give the bar's number, then four beats,
+or one cell for the whole bar: `bar: 4 | - | hold White 10 | crack! | let go`, `bar: 5-7 | play on`.
+
 ```
 ## Step 2: Wake the band
 say: Now press PLAY, and let go.
@@ -48,6 +51,11 @@ names printed on the FM-1.
 - The host is funny about the band, the box and himself. He is never funny about the learner.
 - Anything that wipes the learner's music says so, in bold, before the button press.
 - Until the host is approved, the page calls him "Your host". His name goes in one place, `HOST` in `tools/make.py`.
+
+## On paper
+
+The same words print as a PDF, on Letter paper. Paper can't play sound, so each lesson has a QR code to its page, every
+sound is named where it belongs, and the bar charts show the challenge without needing to hear it.
 
 ## How it's checked
 

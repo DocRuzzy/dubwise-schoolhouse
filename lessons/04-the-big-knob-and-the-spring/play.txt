@@ -1,0 +1,113 @@
+# Lesson 4, The Big Knob and the spring: the lesson's steps, performed in the Dubwise simulator.
+# At 75 BPM a beat is 0.8 s and a bar is 3.2 s. The Big Knob is SELECT, Black 1 is b0, White 9 is w8 here.
+wait 900
+listen
+# step 1: start the band; the Big Knob is OFF
+tap PLAY
+wait 1560
+expect eng.hpf 0
+shot 1-off.png
+# step 2: four clicks, one on each beat of bar 2, straight away (no waiting for the one), then a bar of it
+wav 2-climb.wav
+wait 1600
+turn SELECT 1 800
+said BIG KNOB 70 HZ
+turn SELECT 3 800
+said BIG KNOB 250 HZ
+wait 100
+shot 2-four-clicks.png
+wait 3100
+wavstop
+# step 3: three more on the beats of bar 4, then a bar with next to no low sounds left
+turn SELECT 3 800
+said BIG KNOB 2K
+wait 800
+wav 3-thin.wav
+wait 100
+shot 3-thin.png
+wait 3100
+wavstop
+# step 4: a bar thin, then all the way left on the one: past OFF does nothing
+wav 4-snap.wav
+wait 3200
+turn SELECT -9 20
+said BIG KNOB OFF
+expect eng.hpf 0
+wait 100
+shot 4-off.png
+wait 6120
+wavstop
+wait 3200
+# step 5: the spring, struck with Black 1
+wav 5-crash.wav
+wait 100
+tapkey b0
+said SPRING CRASH
+expect crashes 1
+shot 5-crash.png
+wait 200
+expect spring_ret_db >-40
+wait 4000
+wavstop
+wait 1000
+# step 6: hold White 9, the kick's throw, then lean on Black 1: the kick goes into the spring too, and nothing crashes
+# (the snare goes to both already, and the hats are too thin for the spring to be heard)
+wav 6-spring-throw.wav
+key w8 down 100
+wait 1000
+said THROW KICK
+expect eng.thrspr 0
+key b0 down 100 100
+wait 400
+said THROW PLUS SPRING
+expect eng.thrspr >200
+expect crashes 1
+shot 6-spring-throw.png
+wait 2800
+key b0 up
+key w8 up
+wait 100
+expect eng.thrspr 0
+wait 3000
+wavstop
+tap PLAY
+wait 4000
+# challenge: a bar of the band, a click on each beat of bar 2, then OFF and Black 1 together on the one of bar 3
+tap PLAY
+wav c-climb-and-crash.wav
+wait 3160
+turn SELECT 4 800
+expect eng.hpf >0
+key b0 down 110
+turn SELECT -5 15
+key b0 up
+expect eng.hpf 0
+expect crashes 2
+wait 6400
+tap PLAY
+wait 3000
+wavstop
+# extra: SEL turns the Big Knob round, so it takes the high sounds away
+tap PLAY
+wait 200
+tap SEL
+said BIG KNOB LOW-PASS
+turn SELECT 7 200
+expect eng.hpf.lp 1
+wait 100
+shot x-low-pass.png
+wav x-low-pass.wav
+wait 6400
+wavstop
+turn SELECT -8
+tap SEL
+said BIG KNOB HIGH-PASS
+expect eng.hpf.lp 0
+expect eng.hpf 0
+#wav 2-climb.wav peak<-1 rms>-45
+#wav 3-thin.wav peak<-1 rms>-70
+#wav 4-snap.wav peak<-1 rms>-45
+#wav 5-crash.wav peak<-1 rms>-45
+#wav 6-spring-throw.wav peak<-1 rms>-45
+#wav c-climb-and-crash.wav peak<-1 rms>-45
+#wav x-low-pass.wav peak<-1 rms>-45

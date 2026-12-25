@@ -59,6 +59,10 @@ hear: The band, as you found it.
 say: Play eight bars. Throw the snare in bar 4 and in bar 8, and nowhere else. Your finger will want to do it every bar. Don't let it. An echo is like a good joke. It's best when they've stopped waiting for it.
 hands: Hold [White 10] through three in bar 4, and again in bar 8. The counter at the top tells you which bar you're in.
 keys: White 10
+bar: 1-3 | play on
+bar: 4 | - | hold White 10 | crack! | let go
+bar: 5-7 | play on
+bar: 8 | - | hold White 10 | crack! | let go
 sound: c-eight-bars | How it sounds when you get it right
 
 ## If something goes wrong

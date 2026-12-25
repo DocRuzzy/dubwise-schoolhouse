@@ -3,10 +3,10 @@
 Things in Dubwise that the lessons showed to be confusing or wrong, for the firmware's owner to take back to
 dubwise-fm. Nothing here has been changed there.
 
-All seen in the simulator on **v0.11.0-beta**, not on a real FM-1.
+Findings 1 to 8 were seen in the simulator on **v0.11.0-beta**, not on a real FM-1.
 
-The answers are in dubwise-fm's `docs/schoolhouse-questions.md` (2026-12-24). "Fixed" below means fixed on dubwise-fm's
-main, for the release after v0.11.0-beta.
+The answers are in dubwise-fm's `docs/schoolhouse-questions.md` (2026-12-24). "Fixed" below means fixed in v0.11.2-beta.
+Findings 9 and 10 came later, on v0.11.2-beta, and haven't been taken to dubwise-fm yet.
 
 ## Behaviour
 
@@ -78,3 +78,23 @@ The manual's "Playing an instrument, and recording it" section has it right.
 **Fixed. A wide value is now drawn smaller.**
 
 On LEAD BANK 1, the value MELODICA touches the next value, so it reads MELODICA64.
+
+## From lessons 4 and 5
+
+### 9. Adding the spring to a throw often does nothing you can hear
+
+- **Do this:** hold White 10 (throw the snare), then lean on Black 1.
+- **Expected:** more spring, as the screen says: THROW PLUS SPRING.
+- **Happens:** the sound is exactly the same, because the snare already goes to both the echo and the spring. The skank and
+  the organ don't change either. On the hats the spring is there, but about 40 dB under the band.
+- **Why it matters:** the snare is the first thing anybody throws. Lesson 4 uses the kick, where it works.
+- **A question for the firmware:** could it lift the spring's share on a channel that already goes there, or say so?
+
+### 10. Drop to wet is still very quiet after an ordinary throw
+
+- **Do this:** new project, throw one snare, hold Black 5 firmly right after it.
+- **Happens:** the first repeat is about 22 dB under the snare, and the second is close to nothing. The big moment sounds
+  like a gap.
+- **What the lesson does:** turns KNOB 2 up to about 5 s and KNOB 3 (ECHO) up to 120 first. The first repeat is then about
+  10 dB louder.
+- **A question for the firmware:** should Black 5 lift the echo's return while it's held?

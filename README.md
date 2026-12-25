@@ -3,7 +3,7 @@
 Lessons for [Dubwise FM](https://github.com/DocRuzzy/dubwise-fm), the reggae and dub groovebox firmware for the
 M-VAVE FM-1. They are written for a first-time owner who has never used a groovebox.
 
-**Where it stands:** the plan is approved. Lesson 1 is written as the sample for the format.
+**Where it stands:** the plan is approved. Lessons 1 to 5 are written, on the web and to print.
 
 | Path | What it is |
 | --- | --- |
@@ -18,9 +18,13 @@ M-VAVE FM-1. They are written for a first-time owner who has never used a groove
 ## Building the site
 
 ```
-git clone --recurse-submodules --branch v0.11.0-beta https://github.com/DocRuzzy/dubwise-fm
+git clone --recurse-submodules --branch v0.11.2-beta https://github.com/DocRuzzy/dubwise-fm
 (cd dubwise-fm && ./build.sh --host)
-tools/make.py --fm dubwise-fm      # performs every lesson in the simulator, then builds docs/
+tools/make.py --fm dubwise-fm --pdf      # performs every lesson in the simulator, then builds docs/
 ```
 
-Needs Python 3.9 or later, a C compiler and ffmpeg. To publish it: Settings, Pages, "Deploy from a branch", `main`, `/docs`.
+Needs Python 3.9 or later, a C compiler and ffmpeg. `--pdf` makes the printable lessons (`docs/dubwise-schoolhouse.pdf`,
+and one PDF in each lesson's folder), and also needs Node with Playwright, and `pip install segno pypdf`. Leave it out and
+the site has no PDFs.
+
+To publish it: Settings, Pages, "Deploy from a branch", `main`, `/docs`.

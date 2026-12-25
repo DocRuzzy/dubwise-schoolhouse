@@ -57,7 +57,7 @@ dd { margin: 0 0 0.6rem; }
 .lessons li { counter-increment: n; position: relative; padding: 0.75rem 0 0.75rem 3.25rem; font-weight: 700; font-size: 1.375rem; line-height: 1.25; }
 .lessons li::before { content: counter(n); position: absolute; left: 0; top: 0.6rem; width: 2.25rem; height: 2.25rem; border-radius: 50%;
   display: grid; place-items: center; background: var(--ink); color: var(--amber); font-size: 1.125rem; }
-.lessons span { display: block; font-weight: 400; font-size: 1.0625rem; }
+.lessons li > span { display: block; font-weight: 400; font-size: 1.0625rem; }
 .lessons .later { color: var(--quiet); font-weight: 400; }
 .lessons .later::before { background: var(--wash); color: var(--quiet); }
 
@@ -66,4 +66,71 @@ dd { margin: 0 0 0.6rem; }
   .has-picture h2 { grid-column: 1 / -1; }
   .has-picture img.screen { margin-top: 0; position: sticky; top: 1rem; }
   .try { margin-inline: 0; padding-inline: 2rem !important; border-radius: 1rem; }
+}
+
+.keys { display: block; width: 100%; max-width: 26rem; height: auto; margin-top: 0.75rem; }
+.keys rect { stroke: var(--ink); stroke-width: 1.5; }
+.keys .w { fill: #fff; }
+.keys .b { fill: var(--ink); }
+.keys .on { fill: var(--amber); }
+.keys text { font: 700 13px Barlow, sans-serif; text-anchor: middle; fill: var(--ink); }
+.keys .small { font-size: 10px; }
+.try .keys rect { stroke: #8f8ba8; }
+details { margin-top: 1.5rem; }
+summary { font-weight: 700; color: var(--link); cursor: pointer; padding-block: 0.5rem; }
+.next { margin-top: 2.5rem; font-size: 1.375rem; font-weight: 700; }
+
+.print { margin-top: 0.75rem !important; }
+main .print { font-size: 1.125rem; margin-top: 1.5rem !important; }
+.bars { border-collapse: collapse; width: 100%; max-width: 34rem; table-layout: fixed; margin-block: 0.5rem 1rem; font-size: 1rem; line-height: 1.2; }
+.bars th, .bars td { border: 1px solid currentColor; padding: 0.4rem 0.35rem; text-align: center; overflow-wrap: break-word; }
+.bars td:not(:empty):not(.all) { background: var(--amber); color: var(--ink); font-weight: 700; }
+.qr { display: none; }
+.nb { white-space: nowrap; }
+
+/* On paper: the labels move to a column on the left, a sound becomes a line that names it, and little ink is used. */
+@media print {
+  @page { size: letter; margin: 12mm 16mm 14mm; }
+  body { font-size: 10.5pt; line-height: 1.35; }
+  .top, main { padding: 0; max-width: none; }
+  .top { background: none; border-bottom: 3pt solid var(--amber); padding-bottom: 4mm; }
+  .top > * { max-width: none; }
+  .top h1 { font-size: 30pt; margin-block: 0 2mm; }
+  .idea { font-size: 13pt; }
+  .checked { font-size: 9pt; margin-top: 2mm !important; }
+  .top p:has(> a), .print, .next, audio { display: none; }
+  .qr { display: flex; gap: 4mm; align-items: center; margin-top: 4mm; }
+  .qr svg { flex: none; width: 20mm; height: 20mm; }
+  main section, details { padding-block: 4mm 0; margin: 0; }
+  section h2, summary { font-size: 16pt; margin-bottom: 2.5mm; break-after: avoid; }
+  summary { font-family: "Barlow Condensed", Barlow, sans-serif; line-height: 1.05; color: var(--ink); list-style: none; padding: 0; }
+  .step, .try, .line, .bars, dl > *, .more li, .more p { break-inside: avoid; }
+  .has-picture { display: grid; grid-template-columns: 1fr 42mm; column-gap: 6mm; align-items: start; }
+  .has-picture h2 { grid-column: 1 / -1; }
+  .has-picture img.screen { position: static; margin: 0; }
+  img.screen { width: 40mm; height: 40mm; border-width: 1mm; border-radius: 1.5mm; }
+  .line { display: grid; grid-template-columns: 26mm 1fr; column-gap: 3mm; margin-bottom: 1.5mm; }
+  .line h3 { font-size: 9pt; padding-top: 0.5mm; }
+  .say { background: none; padding: 0; }
+  .keys { grid-column: 2; max-width: 62mm; margin-block: 0.5mm 1mm; }
+  .sound { margin: 0 0 0 29mm; }
+  .sound figcaption, .try figcaption { font-size: 9pt; margin: 0; color: var(--quiet); }
+  .sound figcaption::before { content: "Sound on the page: "; font-weight: 700; }
+  .try { background: none; color: var(--ink); border: 1.5pt solid var(--ink); border-radius: 3mm; margin: 5mm 0 0 !important; padding: 3.5mm 4mm !important; }
+  .try h2 { color: var(--ink); }
+  .try .line h3 { color: var(--quiet); }
+  .try kbd, kbd { background: none; color: var(--ink); border: 0.75pt solid var(--ink); padding: 0 0.35em; }
+  .try .keys rect { stroke: var(--ink); }
+  .bars { font-size: 9.5pt; max-width: none; margin-block: 2mm; }
+  .bars th, .bars td { padding: 1mm; }
+  .more ol { margin-block: 1.5mm 0; }
+  .more li { margin-bottom: 0.5mm; }
+  .more p + p { margin-top: 1.5mm; }
+  dl { display: grid; grid-template-columns: 32mm 1fr; gap: 0.5mm 3mm; }
+  dd { margin: 0; }
+  .lesson { break-before: page; }
+  .lessons li { font-size: 14pt; padding-block: 2.5mm; break-inside: avoid; }
+  .lessons li::before { top: 2mm; }
+  .lessons b { float: right; }
+  .lessons li > span { font-size: 10.5pt; }
 }

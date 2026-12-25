@@ -2,7 +2,7 @@
 
 Twelve lessons, one new idea each. No lesson is written until this plan is approved.
 
-Checked against: **Dubwise v0.11.0-beta**, in the simulator. [What was checked](#what-was-checked-and-what-wasnt) is at
+Checked against: **Dubwise v0.11.2-beta**, in the simulator. [What was checked](#what-was-checked-and-what-wasnt) is at
 the end.
 
 ## How the course works
@@ -116,8 +116,8 @@ change it, and swap A and B while the band plays.
 **Now you try:** pick a riddim you like. Make a B version of the kick with one extra hit. Play A for three bars and B for
 the fourth.
 
-**To watch in the writing:** choose the riddim first, then change steps. Browsing afterwards overwrites your changes,
-and undo may not bring them back ([finding 1](../FINDINGS.md)).
+**To watch in the writing:** choose the riddim first, then change steps. Browsing afterwards overwrites your changes. Since
+v0.11.2-beta, one undo brings them back ([finding 1](../FINDINGS.md)).
 
 ## 7. Playing an instrument
 
@@ -167,9 +167,10 @@ loop just one part with SECTION.
 **Now you try:** record sixteen bars. Mark where the dub begins, then loop only that part and play over it.
 
 **To watch in the writing:**
-- The firmware uses "capture" for two things: keeping notes (lesson 8) and recording a song (here). The lessons will say
-  "keep what you played" for the first and "record your dub" for the second.
-- Don't rewind while recording: it throws the take away ([finding 2](../FINDINGS.md)).
+- The lessons say "keep what you played" for the notes in lesson 8 and "record your dub" for the song here. Since
+  v0.11.2-beta the screen helps: it says KEPT for the notes and SONG CAPTURE for the song.
+- A rewind while recording starts the take again. Since v0.11.2-beta, undo brings the first take back
+  ([finding 2](../FINDINGS.md)).
 
 ## 11. Sounds
 
@@ -201,7 +202,7 @@ a siren, and an ending.
 ## What was checked, and what wasn't
 
 **Checked in the simulator.** The files in [`plan/checks`](checks) press the main buttons each lesson relies on, and all
-twelve pass on v0.11.0-beta. They show that the moves work in this order from a fresh start. They are not the
+twelve pass on v0.11.2-beta. They show that the moves work in this order from a fresh start. They are not the
 lesson scripts, which come with each lesson, with pictures and sound. To run them: `plan/checks/run.sh PATH_TO_DUBWISE_FM`.
 
 **Not checked:**

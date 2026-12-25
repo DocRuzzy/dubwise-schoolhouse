@@ -6,7 +6,7 @@ dubwise-fm. Nothing here has been changed there.
 Findings 1 to 8 were seen in the simulator on **v0.11.0-beta**, not on a real FM-1.
 
 The answers are in dubwise-fm's `docs/schoolhouse-questions.md` (2026-12-24). "Fixed" below means fixed in v0.11.2-beta.
-Findings 9 and 10 came later, on v0.11.2-beta, and haven't been taken to dubwise-fm yet.
+Findings 9 to 12 came later, on v0.11.2-beta, and haven't been taken to dubwise-fm yet.
 
 ## Behaviour
 
@@ -98,3 +98,25 @@ On LEAD BANK 1, the value MELODICA touches the next value, so it reads MELODICA6
 - **What the lesson does:** turns KNOB 2 up to about 5 s and KNOB 3 (ECHO) up to 120 first. The first repeat is then about
   10 dB louder.
 - **A question for the firmware:** should Black 5 lift the echo's return while it's held?
+
+## From lessons 6 to 8
+
+### 11. "Keep what you just played" usually misses, on a new project
+
+- **Do this:** new project, lead keyboard on, play a phrase in one bar. As the next bar starts, hold SAVE and press REC.
+- **Expected:** the phrase is kept. The manual says it keeps "the notes of the last pattern's length".
+- **Happens:** KEEP NOTHING PLAYED. The pattern is one bar long, and the window is the bar playing now, from its first
+  beat to its end. A phrase from the bar before is outside it, although it was played seconds ago.
+- **Also:** a note played right on beat one of the oldest bar in the window is dropped, because REC OFFSET moves it a few
+  milliseconds before the line. With a two-bar pattern, a three-note phrase from the bar before kept 2 notes of 3.
+- **Where:** `capture()` in `app/steps.c`: `end` is the end of the current bar and `from` is one pattern length earlier.
+- **Why it matters:** people decide they liked something after they've finished playing it.
+- **What lesson 8 does:** makes the lead's pattern four bars long first (HOME + OCT+, twice).
+- **A question for the firmware:** early in a bar, could it take the bar before instead? And could it start a little
+  earlier, so a downbeat counts, as it already does for a recorded pass?
+
+### 12. After keeping, the notes can be on a page you can't see
+
+- **Do this:** with a pattern of 64 steps, keep a phrase. The screen says KEPT 3 NOTES, and shows an empty steps 1-16.
+- **What the lesson does:** says to press OCT+ or OCT- to find them.
+- **A question for the firmware:** could it turn to the page with the first kept note?

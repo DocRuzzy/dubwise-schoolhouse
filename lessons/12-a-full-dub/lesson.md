@@ -17,7 +17,7 @@ hear: Nothing yet.
 
 ## Step 2: Take two photos
 say: We need two scenes. Scene 1 is everybody. Scene 2 is drums and bass. You did this in lesson 9, so I'll look out of the window while you do it.
-hands: Tap [HOME], hold [SAVE] and tap [White 1]. Tap [HOME], and tap [White 5] and [White 6]. Tap [HOME], hold [SAVE] and tap [White 2]. Then tap [White 2] once more by itself, and tap [HOME].
+hands: Tap [HOME], hold [SAVE] and tap [White 1]. Tap [HOME], and tap [White 5] and [White 6]. Tap [HOME], hold [SAVE] and tap [White 2]. Tap [HOME] again.
 keys: White 1, White 2, White 5, White 6
 screen: SCENE 1 STORED, then SCENE 2 STORED. Back on the desk, boxes 5 and 6 are outlines.
 hear: Nothing. The band is still stopped.
@@ -86,10 +86,9 @@ picture: x-rewind.png | HOME and PLAY: the rewind
 sound: x-rewind | Two bars, a rewind, and from the top
 
 ## If something goes wrong
-text: **PRESET brings the wrong people.** Before you start, scene 2 has to be the last one you called. Do the end of step 2 again: [HOME], [White 2], [HOME].
+text: **PRESET brings the wrong people.** It counts from the last scene you stored or called back, and here that has to be scene 2. Tap [HOME], [White 2] and [HOME] again before you start.
 text: **I lost count.** Every sixteen bars the screen counts down 4, 3, 2, 1, and then says ONE. That's bar 17, or bar 33.
 text: **The bass didn't come back.** You tapped it too late, and it's landing one bar later. Leave it. It sounds deliberate.
-text: **It's playing itself, and the screen says CUED 5 6.** Ignore it. The band is right, and the screen is confused.
 text: **I stopped by accident in the middle.** Tap [REC] to switch the tape off, then [REC] again to switch it on, and start from the top.
 
 ## Where to go from here

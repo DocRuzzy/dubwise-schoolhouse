@@ -20,7 +20,7 @@ picture: 1-page.png | The ARRANGE page: sixteen empty scenes
 say: Everybody is playing, so let's take the first photo. Hold SAVE and tap White 1. That's scene 1. It remembers who's muted, how loud everybody is, and where the Big Knob is. Smile.
 hands: Hold [SAVE], tap [White 1], and let go of both.
 keys: White 1
-screen: The top line says SCENE 1 STORED, and frame 1 fills in.
+screen: The top line says SCENE 1 STORED, and frame 1 lights up.
 hear: No change. It's only a photo.
 picture: 2-stored.png | SCENE 1 STORED
 
@@ -35,7 +35,7 @@ hear: Drums and bass.
 say: Take another photo. This one goes in frame 2.
 hands: Tap [HOME] to open the ARRANGE page. Hold [SAVE], tap [White 2], and let go of both.
 keys: White 2
-screen: The top line says SCENE 2 STORED, and frame 2 fills in.
+screen: The top line says SCENE 2 STORED, and frame 2 lights up.
 hear: Still drums and bass.
 picture: 4-two.png | Two scenes stored
 
@@ -77,8 +77,8 @@ sound: c-four-four-four | How it sounds when you get it right
 ## If something goes wrong
 text: **The white keys mute things instead of changing the scene.** You're on the desk. Tap [HOME] once.
 text: **The white keys change the scene instead of muting.** You're on the ARRANGE page. Tap [HOME] once.
-text: **PRESET went to the wrong scene.** It counts from the last scene you called back, not the last one you stored. Tap the scene you want on the ARRANGE page, and count from there.
-text: **I stored over a scene I liked.** Storing replaces what was in the frame, and undo doesn't bring it back. There are sixteen frames, so use an empty one.
+text: **PRESET went to the wrong scene.** It counts from the last scene you stored or called back. Tap the scene you want on the ARRANGE page, and count from there.
+text: **I stored over a scene I liked.** Hold [HOME] and tap [REC] to undo, and the old one is back in its frame.
 text: **My scenes were gone the next day.** Tap [SAVE] by itself to save everything, scenes included.
 
 ## Words you met

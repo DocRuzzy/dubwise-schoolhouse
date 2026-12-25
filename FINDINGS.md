@@ -6,8 +6,8 @@ dubwise-fm. Nothing here has been changed there.
 Findings 1 to 8 were seen in the simulator on **v0.11.0-beta**, not on a real FM-1.
 
 The answers are in dubwise-fm's `docs/schoolhouse-questions.md` (2026-12-24). "Fixed" below means fixed in v0.11.2-beta.
-Findings 9 to 17 came later, on v0.11.2-beta. Findings 11, 13 and 17 have been taken to dubwise-fm
-(questions 8, 9 and 10 there), and the others haven't. 11 and 13 are fixed there, for the release after v0.11.2-beta.
+Findings 9 to 17 came later, on v0.11.2-beta. **All of them are fixed in v0.12.0-beta**, and the lessons' workarounds
+are out. No finding is open except 6, which is about names.
 
 ## Behaviour
 
@@ -84,6 +84,9 @@ On LEAD BANK 1, the value MELODICA touches the next value, so it reads MELODICA6
 
 ### 9. Adding the spring to a throw often does nothing you can hear
 
+**Fixed in v0.12.0-beta. Leaning on Black 1 gives a channel that already goes to the spring up to twice as much.** Lesson 4
+still uses the kick.
+
 - **Do this:** hold White 10 (throw the snare), then lean on Black 1.
 - **Expected:** more spring, as the screen says: THROW PLUS SPRING.
 - **Happens:** the sound is exactly the same, because the snare already goes to both the echo and the spring. The skank and
@@ -92,6 +95,8 @@ On LEAD BANK 1, the value MELODICA touches the next value, so it reads MELODICA6
 - **A question for the firmware:** could it lift the spring's share on a channel that already goes there, or say so?
 
 ### 10. Drop to wet is still very quiet after an ordinary throw
+
+**Fixed in v0.12.0-beta. The echo comes up as the band goes.** Lesson 5 still turns the echo up first.
 
 - **Do this:** new project, throw one snare, hold Black 5 firmly right after it.
 - **Happens:** the first repeat is about 22 dB under the snare, and the second is close to nothing. The big moment sounds
@@ -103,6 +108,9 @@ On LEAD BANK 1, the value MELODICA touches the next value, so it reads MELODICA6
 ## From lessons 6 to 8
 
 ### 11. "Keep what you just played" usually misses, on a new project
+
+**Fixed in v0.12.0-beta. You have the whole of the next bar to decide, and a downbeat counts.** Lesson 8 no longer makes the
+pattern longer first.
 
 - **Do this:** new project, lead keyboard on, play a phrase in one bar. As the next bar starts, hold SAVE and press REC.
 - **Expected:** the phrase is kept. The manual says it keeps "the notes of the last pattern's length".
@@ -118,6 +126,8 @@ On LEAD BANK 1, the value MELODICA touches the next value, so it reads MELODICA6
 
 ### 12. After keeping, the notes can be on a page you can't see
 
+**Fixed in v0.12.0-beta. The screen turns to the first kept note.**
+
 - **Do this:** with a pattern of 64 steps, keep a phrase. The screen says KEPT 3 NOTES, and shows an empty steps 1-16.
 - **What the lesson does:** says to press OCT+ or OCT- to find them.
 - **A question for the firmware:** could it turn to the page with the first kept note?
@@ -125,6 +135,8 @@ On LEAD BANK 1, the value MELODICA touches the next value, so it reads MELODICA6
 ## From lessons 9 and 10
 
 ### 13. SECTION jumps to the wrong part once a LOOP has come round
+
+**Fixed in v0.12.0-beta.** Lesson 10 now chooses SECTION the second time round.
 
 - **Do this:** an eight-bar song with INTRO at bar 1, DUB at bar 3 and VERSE at bar 5. Choose LOOP and press PLAY. During
   bar 3 the *second* time round, choose SECTION (HOME + LFO).
@@ -137,17 +149,23 @@ On LEAD BANK 1, the value MELODICA touches the next value, so it reads MELODICA6
 
 ### 14. The old song's name tags stay on a new recording
 
+**Fixed in v0.12.0-beta. A new take from bar 1 clears them from the bars it records.**
+
 - **Do this:** put DUB on bar 3. Record a new song from bar 1.
 - **Happens:** DUB is still on bar 3 of the new song, where it means nothing.
 - **What lesson 10 does:** says so under "If something goes wrong", and starts the challenge clean.
 
 ### 15. PRESET doesn't count from the scene you've just stored
 
+**Fixed in v0.12.0-beta. It counts from the last scene stored or called back.**
+
 - **Do this:** call back scene 1, turn the Big Knob, store that as scene 3, and turn PRESET one click left.
 - **Expected:** scene 2, since the desk is scene 3 now.
 - **Happens:** scene 3 again. PRESET counts from the last scene called back (1), so left goes round to the last one.
 
 ### 16. Storing over a scene can't be undone
+
+**Fixed in v0.12.0-beta. It says UNDO, SCENE 1 AS IT WAS.**
 
 - **Do this:** store scene 1, change the desk, store scene 1 again, and press HOME + REC.
 - **Happens:** it says UNDO, but takes back the change on the desk. Scene 1 is still the new one. The manual lists "a
@@ -156,6 +174,8 @@ On LEAD BANK 1, the value MELODICA touches the next value, so it reads MELODICA6
 ## From lesson 12
 
 ### 17. While a song plays back, the screen says mutes are CUED that never land
+
+**Fixed in v0.12.0-beta. The screen follows the song.**
 
 - **Do this:** store two scenes, one without channels 5 and 6. Record a song that starts on that scene, calls the other
   at bar 5, and ends on the first again. Choose ONCE and press PLAY. (With mutes tapped by hand it's fine.)

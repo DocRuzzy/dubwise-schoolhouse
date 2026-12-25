@@ -18,7 +18,7 @@ M-VAVE FM-1. They are written for a first-time owner who has never used a groove
 ## Building the site
 
 ```
-git clone --recurse-submodules --branch v0.11.2-beta https://github.com/DocRuzzy/dubwise-fm
+git clone --recurse-submodules --branch v0.12.0-beta https://github.com/DocRuzzy/dubwise-fm
 (cd dubwise-fm && ./build.sh --host)
 tools/make.py --fm dubwise-fm --pdf      # performs every lesson in the simulator, then builds docs/
 ```

@@ -77,12 +77,9 @@ said SONG LOOP
 tap PLAY
 wait 25760
 expect song_bar 1
-# step 7: play it again, and HOME + LFO during the DUB part: SECTION; bars 3 and 4 go round until you choose something
-# else (from the start: once LOOP has come round, SECTION goes to the wrong part, finding 13)
-tap PLAY
-wait 2500
-tap PLAY
-wait 7160
+# step 7: still playing: HOME + LFO during the DUB part, the second time round: SECTION; bars 3 and 4 go round until
+# you choose something else
+wait 7000
 expect song_bar 3
 press HOME
 wait 100
@@ -109,7 +106,7 @@ wait 100
 tap LFO
 release HOME
 said SONG OFF
-# challenge: from a new project (old name tags would stay), sixteen bars: the bass out for bars 9 to 12, throws, a siren
+# challenge: from a new project, sixteen bars: the bass out for bars 9 to 12, throws, a siren
 wait 100
 tap GLO
 turn K1 -1

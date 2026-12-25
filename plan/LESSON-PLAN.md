@@ -48,6 +48,15 @@ to what you hear.
 **Now you try:** start the band, watch the bar counter at the top, and stop it as bar 5 arrives. Then do it with your
 eyes shut, counting out loud.
 
+## Between 1 and 2: Saving and loading
+
+**The idea:** the FM-1 holds the music you're working on, and four more pieces in slots. A new project clears the first and
+never the slots.
+
+**At the end you can:** save to a slot, start something new, load the old one back, and save over it on purpose.
+
+**Why here:** every lesson after this one can ask for a clean start, so saving has to come first.
+
 ## 2. Mutes on the one
 
 **The idea:** tap a white key and its channel drops out, but not at once. It waits for "the one", the first beat of the
@@ -137,11 +146,11 @@ tap FX to throw what you play into the echo until the end of the bar.
 it afterwards.
 
 **At the end you can:** record a one-bar part, undo it, keep a phrase you didn't record (hold SAVE and press REC), and
-store the whole project in a song slot.
+save it in a slot.
 
 **Depends on:** 6 and 7.
 
-**Now you try:** play along without recording until you surprise yourself, then keep it. Save it to slot 1.
+**Now you try:** play along without recording until you surprise yourself, then keep it. Save it in a slot.
 
 ## 9. Scenes
 

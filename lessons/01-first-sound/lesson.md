@@ -59,7 +59,7 @@ hands: Tap [PLAY], count four bars, tap [PLAY].
 sound: 2-band | How it sounds when you get it right
 
 ## If it doesn't sound like this
-text: Somebody may have changed the music on your FM-1 before you. You can put everything back to the start.
+text: Somebody may have changed the music on your FM-1 before you. You can save theirs, and then put everything back to the start.
 include: clean-start
 picture: x-new-project.png | The SETUP list with NEW PROJECT chosen at the bottom
 

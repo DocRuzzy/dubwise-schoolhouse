@@ -7,7 +7,7 @@ Findings 1 to 8 were seen in the simulator on **v0.11.0-beta**, not on a real FM
 
 The answers are in dubwise-fm's `docs/schoolhouse-questions.md` (2026-12-24). "Fixed" below means fixed in v0.11.2-beta.
 Findings 9 to 17 came later, on v0.11.2-beta. **All of them are fixed in v0.12.0-beta**, and the lessons' workarounds
-are out. No finding is open except 6, which is about names.
+are out. Findings 6 and 18 are open.
 
 ## Behaviour
 
@@ -183,3 +183,14 @@ pattern longer first.
 - **Happens:** the sound is right, but whenever the song differs from the desk you left, the screen says CUED 5 6, LANDS
   IN 1 BAR, with boxes 5 and 6 flashing, bar after bar. Nothing is cued, and nothing lands.
 - **What lesson 12 does:** says to ignore it, under "If something goes wrong".
+
+## From Saving and loading
+
+### 18. NEW PROJECT says CLEAR ALL, and doesn't say the slots are safe
+
+- **Do this:** SETUP, NEW PROJECT. It says K2: CLEAR ALL, and then AGAIN TO CONFIRM.
+- **Happens:** it clears only the music you're working on. The four slots stay. But "all" sounds like everything, and nothing on
+  the screen says otherwise, or suggests saving first.
+- **What the lessons do:** explain it, and put saving to a slot before every clean start.
+- **A question for the firmware:** could it say SLOTS STAY when it asks again, and NOT SAVED when the music has changes that
+  aren't in a slot?

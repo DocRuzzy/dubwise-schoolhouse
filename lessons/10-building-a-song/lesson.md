@@ -7,7 +7,6 @@ bring: Your FM-1, and a little patience for the listening back.
 ## Start clean
 text: Did somebody leave the FM-1 in a state? Put it back to the start before this lesson.
 include: clean-start
-text: **Have you got music you want to keep?** Put it in a slot first, as in lesson 8.
 
 ## Step 1: Switch the tape on
 say: In lesson 8 you kept notes. Today you keep yourself. The FM-1 is going to remember everything your hands do. With the band stopped, tap REC on the desk. Nothing starts yet. It's waiting for you.
@@ -70,7 +69,7 @@ sound: 7-section | Bars 3 and 4, round and round
 
 ## Now you try
 say: Sixteen bars this time. Take the bass out for four of them, somewhere after the middle, and call that part DUB. Then loop only the dub, and play over the top of yourself. Sirens are allowed. It's a duet, and you're both you.
-hands: Start clean, and record sixteen bars. Put DUB on the bar where your dub begins, and VERSE on the bar where the bass comes back. Choose LOOP, press [PLAY], and choose SECTION when the dub begins. Then join in.
+hands: Save the first one in a slot if you like it. Then start clean, and record sixteen bars. Put DUB on the bar where your dub begins, and VERSE on the bar where the bass comes back. Choose LOOP, press [PLAY], and choose SECTION when the dub begins. Then join in.
 keys: White 4, White 10, Black 6, Black 7
 bar: 1-8 | the band, and a throw or two
 bar: 9-12 | the bass is out, with throws and a siren. This is DUB.
@@ -82,7 +81,7 @@ sound: c-over-the-top | The dub going round, with a siren on top
 text: **PLAY only gives me the plain band.** The song is set to OFF. Hold [HOME] and tap [LFO] until it says ONCE.
 text: **SECTION is looping the wrong part.** It loops the part you were in when you chose it. Hold [HOME] and tap [LFO] until it says LOOP again, and choose SECTION when your part comes by.
 text: **I recorded over a good one.** Hold [HOME] and tap [REC] straight away to get it back.
-text: **It was perfect and I want to keep it.** Put it in a slot, as in lesson 8. The song goes in with everything else.
+text: **It was perfect and I want to keep it.** Put it in a slot. The song goes in with everything else. [Saving and loading](../01a-saving-and-loading/) shows how.
 
 ## Words you met
 word: Capture | Remember everything your hands do. Tap REC on the desk.

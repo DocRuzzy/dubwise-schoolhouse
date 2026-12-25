@@ -1,7 +1,7 @@
 title: Recording and capture
 idea: Keep the notes you play. Press record first, or play something good and tell the FM-1 afterwards.
-can: record a one-bar tune, undo it, keep something you forgot to record, and store it all in a slot
-needs: Lessons 6 and 7.
+can: record a one-bar tune, undo it, keep something you forgot to record, and save it in a slot
+needs: Lessons 6 and 7, and Saving and loading.
 bring: Your FM-1, and three notes you like.
 
 ## Start clean
@@ -40,22 +40,15 @@ picture: 4-kept.png | KEPT 3 NOTES, and nobody pressed record
 sound: 4-keep | Played, kept, and going round by itself
 
 ## Step 5: Put it in a slot
-say: The FM-1 has four slots. Each one holds everything: the band, the desk, your tune, the lot. Think of four shoeboxes. Let's put this in the first one.
-hands: Tap [PLAY] to stop. Tap [HOME], then [GLO]. Turn [KNOB 1] until you get to SAVE TO SLOT, the sixth line from the bottom. Then tap [SAVE].
+say: Now there's a tune of yours in there, so save it. You met the four slots in Saving and loading, after lesson 1. Your tune goes in with everything else.
+hands: Tap [PLAY] to stop. Tap [HOME], then [GLO]. Turn [KNOB 1] to SAVE TO SLOT, the sixth line from the bottom. Turn [KNOB 2] to a slot that says EMPTY, and tap [SAVE]. Tap [HOME].
 screen: SAVE TO SLOT says TO 1 (EMPTY). After SAVE, the top line says SLOT 1 SAVED.
 hear: Nothing. The band has stopped.
 picture: 5-slot.png | SAVE TO SLOT, with slot 1 empty
 
-## Step 6: Lose it, and get it back
-say: You won't trust the shoebox until you've seen it work. So we'll wipe everything, on purpose, and then open the box. Check that it said SLOT 1 SAVED. Did it? Good. Deep breath.
-hands: Only if it said SLOT 1 SAVED: turn [KNOB 1] right, five clicks, to NEW PROJECT, and [KNOB 2] two clicks. Everything is gone. Now turn [KNOB 1] left, four clicks, to LOAD SLOT. Tap [SAVE], and tap it again when it asks. Tap [HOME], then [PLAY].
-screen: LOAD SLOT says SLOT 1 (SAVED). Then the top line says LOAD AGAIN TO CONFIRM, and SLOT 1 LOADED.
-hear: The band, and your tune. It was in the box all along.
-sound: 6-back | Loaded from slot 1
-
 ## Now you try
-say: Play along without recording until you surprise yourself. It might take a minute. It might take a cup of tea. When it happens, keep it, and put it in slot 2. Then you'll have two tunes, and that's nearly an album.
-hands: Get the keyboard back: hold [White 7] and tap [REC]. Hold [HOME] and tap [OCT−] to clear the old tune. Play. When you like something, stop playing, and in the next bar hold [SAVE] and tap [REC]. Then stop, tap [HOME] and [GLO], find SAVE TO SLOT, turn [KNOB 2] to slot 2, and tap [SAVE].
+say: Play along without recording until you surprise yourself. It might take a minute. It might take a cup of tea. When it happens, keep it, and put it in another slot. Then you'll have two tunes, and that's nearly an album.
+hands: Get the keyboard back: hold [White 7] and tap [REC]. Hold [HOME] and tap [OCT−] to clear the old tune. Play. When you like something, stop playing, and in the next bar hold [SAVE] and tap [REC]. Then stop, tap [HOME] and [GLO], find SAVE TO SLOT, turn [KNOB 2] to another EMPTY slot, and tap [SAVE].
 keys: White 7
 sound: c-keep-it | One way it could go: a bar played, kept, and coming round again
 
@@ -70,14 +63,7 @@ text: **It says KEEP NOTHING PLAYED.** You waited too long. You have one bar aft
 text: **It kept some notes and missed others.** It keeps one bar. If you've already started playing again, it keeps the new bar and not the old one. The extra above shows how to make it remember more.
 text: **It kept notes I didn't want.** Hold [HOME] and tap [REC] to undo, and play it again.
 text: **It says KEEP WHILE PLAYING.** Keeping only works while the band is playing.
-text: **It says STOP FIRST.** Slots only work while the band is stopped. Tap [PLAY], then try again.
-text: **The slot already says SAVED.** Something is in it. If you want to keep that, turn [KNOB 2] to another slot.
-
-## Before you start clean next time
-text: From now on you have music worth keeping. Starting clean wipes what's on the FM-1 now, but it never touches the slots. So put your music in a slot first.
 
 ## Words you met
-word: Record | Keep the notes you play from now on.
 word: Undo | Take back the last thing you did. Hold HOME and tap REC.
 word: Keep | Save notes you've already played. Hold SAVE and tap REC.
-word: Slot | A place to store everything. There are four.

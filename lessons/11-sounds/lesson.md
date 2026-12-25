@@ -7,7 +7,6 @@ bring: Your FM-1, with headphones. Changes to the bass hide in small speakers.
 ## Start clean
 text: Did somebody leave the FM-1 in a state? Put it back to the start before this lesson.
 include: clean-start
-text: **Have you got music you want to keep?** Put it in a slot first, as in lesson 8.
 
 ## Step 1: Tap somebody on the shoulder
 say: Before you change a sound, you have to say whose. Start the band. Now turn ALGORITHM. Watch the short yellow line under the boxes. It moves from player to player. Three clicks takes it from the kick to the bass. Today the bass goes to the tailor.

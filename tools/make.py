@@ -13,6 +13,7 @@ steps don't match, or if it shows a picture or sound that its script didn't make
 """
 import argparse
 import html
+import itertools
 import json
 import re
 import shutil
@@ -27,9 +28,6 @@ SITE = "https://docruzzy.github.io/dubwise-schoolhouse/"     # where the QR code
 FIRMWARE = "https://docruzzy.github.io/dubwise-fm/"
 BOOKLET = "dubwise-schoolhouse.pdf"
 HOST = "Your host"          # the host's name goes here once his character sheet is approved
-PLAN = ["First sound", "Mutes on the one", "Throws and the echo", "The Big Knob and the spring", "The black keys",
-        "Riddims and patterns", "Playing an instrument", "Recording and capture", "Scenes", "Building a song", "Sounds",
-        "A full dub, start to finish"]
 LINES = [("say", f"{HOST} says"), ("hands", "Your hands"), ("screen", "On the screen"), ("hear", "What you hear")]
 FIELDS = {"say", "hands", "keys", "screen", "hear", "picture", "sound", "text", "do", "word", "include", "bar"}
 BLACK_AFTER = [1, 2, 3, 5, 6, 8, 9, 10, 12, 13, 15]   # the FM-1's 11 black keys, each by the white key on its left
@@ -40,8 +38,9 @@ class Broken(Exception):
 
 
 def text(s):
-    """Plain text to HTML: [PLAY] is a control on the FM-1, **so** is strong."""
+    """Plain text to HTML: [PLAY] is a control on the FM-1, [words](address) a link, **so** is strong."""
     s = html.escape(s, quote=False).replace("FM-1", '<span class="nb">FM-1</span>')     # (never split over two lines)
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r"\[([^\]]+)\]", r"<kbd>\1</kbd>", s)
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
 
@@ -172,9 +171,12 @@ def section(folder, heading, fields):
         kind, title = "step", f'<span class="n">{m[1]}</span> {html.escape(m[2])}'
     elif heading == "Now you try":
         kind = "try"
-    body = "".join(f"<p>{text(v)}</p>" for v in get("text"))
-    if get("do"):
-        body += "<ol>" + "".join(f"<li>{text(v)}</li>" for v in get("do")) + "</ol>"
+    body = ""
+    for name, run in itertools.groupby((f for f in fields if f[0] in ("text", "do")), key=lambda f: f[0]):
+        if name == "do":
+            body += "<ol>" + "".join(f"<li>{text(v)}</li>" for _, v in run) + "</ol>"
+        else:
+            body += "".join(f"<p>{text(v)}</p>" for _, v in run)
     if get("word"):
         pairs = [v.partition("|") for v in get("word")]
         body += "<dl>" + "".join(f"<dt>{text(a.strip())}</dt><dd>{text(b.strip())}</dd>" for a, _, b in pairs) + "</dl>"
@@ -187,7 +189,7 @@ def section(folder, heading, fields):
     body += "".join(sound(folder, v) for v in get("sound"))
     shape = " has-picture" if pics else ""
     if heading == "Start clean":        # folded away: only needed when the last player left things changed
-        return f'<details class="more"><summary>{title}</summary><div class="words">{body}</div></details>\n'
+        return f'<details class="more"><summary>{title}, and keep what\'s on it</summary><div class="words">{body}</div></details>\n'
     return f'<section class="{kind}{shape}"><h2>{title}</h2><div class="words">{body}</div>{pics}</section>\n'
 
 
@@ -208,30 +210,41 @@ def page(title, body, up):
 """
 
 
-def lesson_page(folder, number, head, sections, after, extra=""):
+def name_of(folder, head):
+    """'Lesson 4: ...' for the folder 04-..., and the title alone for a page between two lessons (01a-...)."""
+    number = folder.name.partition("-")[0]
+    return f"Lesson {int(number)}: {head['title']}" if number.isdigit() else head["title"]
+
+
+def pdf_of(folder):
+    number, _, words = folder.name.partition("-")
+    return f"lesson-{int(number)}.pdf" if number.isdigit() else f"{words}.pdf"
+
+
+def rows_of(lessons, row):
+    """The list of lessons: a page between two lessons has no number."""
+    return "".join(f'<li{"" if folder.name.partition("-")[0].isdigit() else " class=\"between\""}>{row(folder, head)}'
+                   f'<span>{text(head["idea"])}</span></li>\n' for folder, head in lessons)
+
+
+def lesson_page(folder, head, sections, after, extra=""):
     """The lesson's page. extra goes in the header: the link to the PDF, or on paper the QR code."""
     rel = json.loads((folder / "media" / "checked.json").read_text())["release"]
     top = f"""<header class="top"><p><a href="../">All lessons</a></p>
-<h1>Lesson {number}: {html.escape(head["title"])}</h1>
+<h1>{html.escape(name_of(folder, head))}</h1>
 <p class="idea">{text(head["idea"])}</p>
 <p class="checked">Checked against Dubwise {html.escape(rel)}, in the simulator.</p>{extra}</header>
 <main>
 <section class="start"><p><strong>At the end you can</strong> {text(head["can"])}.</p>
 <p><strong>Before this:</strong> {text(head["needs"])}</p><p><strong>You need:</strong> {text(head["bring"])}</p></section>
 """
-    return page(f"Lesson {number}: {head['title']}", top + "".join(section(folder, h, f) for h, f in sections)
+    return page(name_of(folder, head), top + "".join(section(folder, h, f) for h, f in sections)
                 + after + "</main>\n", "../")
 
 
-def index_page(done, pdf):
-    rows = ""
-    for n, name in enumerate(PLAN, 1):
-        if n in done:
-            slug, head = done[n]
-            rows += f'<li><a href="{slug}/">{html.escape(head["title"])}</a><span>{text(head["idea"])}</span></li>\n'
-        else:
-            rows += f'<li class="later">{html.escape(name)}<span>Not written yet</span></li>\n'
-    booklet = (f'<p class="print"><a href="{BOOKLET}">All the lessons so far, to print (PDF)</a></p>' if pdf else "")
+def index_page(lessons, pdf):
+    rows = rows_of([(f, h) for f, h, _ in lessons], lambda f, h: f'<a href="{f.name}/">{html.escape(h["title"])}</a>')
+    booklet = (f'<p class="print"><a href="{BOOKLET}">All the lessons, to print (PDF)</a></p>' if pdf else "")
     return page("Dubwise Schoolhouse", f"""<header class="top"><h1>Dubwise Schoolhouse</h1>
 <p class="idea">Learn to play dub on the FM-1, one small idea at a time. You don't need to know anything yet.</p></header>
 <main><ol class="lessons">
@@ -245,7 +258,7 @@ with a mouse, a touch screen or your computer's keyboard.</p>
 """, "")
 
 
-def qr(folder, number):
+def qr(folder):
     import segno
     url = f"{SITE}{folder.name}/"
     code = segno.make(url, error="m").svg_inline(scale=1, border=0, omitsize=True)
@@ -261,20 +274,22 @@ def print_pdfs(jobs):
 def make_pdfs(lessons):
     """One PDF a lesson, then the booklet: a cover with the page each lesson starts on, and every lesson after it."""
     from pypdf import PdfReader
-    made, jobs = [], []
-    for folder, number, head, sections in lessons:
+    jobs = []
+    for folder, head, sections in lessons:
         paper = OUT / folder.name / "print.html"
-        paper.write_text(lesson_page(folder, number, head, sections, "", qr(folder, number)), encoding="utf-8")
-        jobs.append((paper, OUT / folder.name / f"lesson-{number}.pdf"))
+        made = lesson_page(folder, head, sections, "", qr(folder))
+        paper.write_text(re.sub(r'href="\.\./(?=[0-9])', f'href="{SITE}', made), encoding="utf-8")      # (paper isn't next to the site)
+        jobs.append((paper, OUT / folder.name / pdf_of(folder)))
     print_pdfs(jobs)
-    at, rows, inside = 2, "", ""
-    for (folder, number, head, _), (paper, pdf) in zip(lessons, jobs):
-        rows += f'<li>{html.escape(head["title"])}<b>{at}</b><span>{text(head["idea"])}</span></li>\n'
+    at, pages_at, inside = 2, {}, ""
+    for (folder, _, _), (paper, pdf) in zip(lessons, jobs):
+        pages_at[folder] = at
         at += len(PdfReader(pdf).pages)
         whole = paper.read_text(encoding="utf-8")
         inside += ('<div class="lesson">' + whole[whole.index("<body>") + 6:whole.index("<footer>")]
                    .replace('src="media/', f'src="{folder.name}/media/') + "</div>")
         paper.unlink()
+    rows = rows_of([(f, h) for f, h, _ in lessons], lambda f, h: f'{html.escape(h["title"])}<b>{pages_at[f]}</b>')
     book = OUT / "print.html"
     book.write_text(page("Dubwise Schoolhouse", f"""<header class="top cover"><h1>Dubwise Schoolhouse</h1>
 <p class="idea">Learn to play dub on the FM-1, one small idea at a time. You don't need to know anything yet.</p></header>
@@ -294,21 +309,20 @@ def main():
     ap.add_argument("--pdf", action="store_true", help="also make the printable lessons")
     args = ap.parse_args()
     fm = args.fm
-    done, bad, lessons = {}, 0, []
+    bad, lessons = 0, []
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "tools/site", OUT)
     (OUT / ".nojekyll").touch()
-    folders = sorted((ROOT / "lessons").glob("[0-9][0-9]-*"))
+    folders = sorted((ROOT / "lessons").glob("[0-9][0-9]*-*"))
     for folder, following in zip(folders, folders[1:] + [None]):
-        number = int(folder.name[:2])
-        after = (f'<p class="next"><a href="../{following.name}/">Next, lesson {number + 1}: '
-                 f'{html.escape(PLAN[number])}</a></p>\n' if following else "")
         try:
             head, sections = read_lesson(folder)
             if fm:
                 perform(folder, fm)
-            made = lesson_page(folder, number, head, sections, after, args.pdf and
-                               f'<p class="print"><a href="lesson-{number}.pdf">This lesson, to print (PDF)</a></p>' or "")
+            after = (f'<p class="next"><a href="../{following.name}/">Next: '
+                     f'{html.escape(name_of(following, read_lesson(following)[0]))}</a></p>\n' if following else "")
+            made = lesson_page(folder, head, sections, after, args.pdf and
+                               f'<p class="print"><a href="{pdf_of(folder)}">This page, to print (PDF)</a></p>' or "")
         except Broken as e:
             bad += 1
             print(f"BROKEN  {folder.name}: {e}")
@@ -316,10 +330,9 @@ def main():
         (OUT / folder.name).mkdir()
         (OUT / folder.name / "index.html").write_text(made, encoding="utf-8")
         shutil.copytree(folder / "media", OUT / folder.name / "media", ignore=shutil.ignore_patterns("*.json"))
-        done[number] = (folder.name, head)
-        lessons.append((folder, number, head, sections))
+        lessons.append((folder, head, sections))
         print(f"ok      {folder.name}" + (" (performed in the simulator)" if fm else " (pages only)"))
-    (OUT / "index.html").write_text(index_page(done, args.pdf), encoding="utf-8")
+    (OUT / "index.html").write_text(index_page(lessons, args.pdf), encoding="utf-8")
     if args.pdf:
         make_pdfs(lessons)
     return 1 if bad else 0

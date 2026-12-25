@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
 SITE = "https://docruzzy.github.io/dubwise-schoolhouse/"     # where the QR codes on the printed lessons lead
+FIRMWARE = "https://docruzzy.github.io/dubwise-fm/"
 BOOKLET = "dubwise-schoolhouse.pdf"
 HOST = "Your host"          # the host's name goes here once his character sheet is approved
 PLAN = ["First sound", "Mutes on the one", "Throws and the echo", "The Big Knob and the spring", "The black keys",
@@ -200,7 +201,9 @@ def page(title, body, up):
 <link rel="stylesheet" href="{up}style.css">
 </head>
 <body>
-{body}</body>
+{body}<footer><p>These lessons are for <a href="{FIRMWARE}">Dubwise FM</a>, free firmware for the FM-1. It also has a
+<a href="{FIRMWARE}manual/">manual</a> and a one-page <a href="{FIRMWARE}cheat/">cheat sheet</a>.</p></footer>
+</body>
 </html>
 """
 
@@ -269,7 +272,7 @@ def make_pdfs(lessons):
         rows += f'<li>{html.escape(head["title"])}<b>{at}</b><span>{text(head["idea"])}</span></li>\n'
         at += len(PdfReader(pdf).pages)
         whole = paper.read_text(encoding="utf-8")
-        inside += ('<div class="lesson">' + whole[whole.index("<body>") + 6:whole.index("</body>")]
+        inside += ('<div class="lesson">' + whole[whole.index("<body>") + 6:whole.index("<footer>")]
                    .replace('src="media/', f'src="{folder.name}/media/') + "</div>")
         paper.unlink()
     book = OUT / "print.html"

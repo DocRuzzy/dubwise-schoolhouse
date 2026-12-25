@@ -6,7 +6,8 @@ dubwise-fm. Nothing here has been changed there.
 Findings 1 to 8 were seen in the simulator on **v0.11.0-beta**, not on a real FM-1.
 
 The answers are in dubwise-fm's `docs/schoolhouse-questions.md` (2026-12-24). "Fixed" below means fixed in v0.11.2-beta.
-Findings 9 to 12 came later, on v0.11.2-beta, and haven't been taken to dubwise-fm yet.
+Findings 9 to 16 came later, on v0.11.2-beta, and only finding 11 has been taken to
+dubwise-fm (question 8 there).
 
 ## Behaviour
 
@@ -120,3 +121,34 @@ On LEAD BANK 1, the value MELODICA touches the next value, so it reads MELODICA6
 - **Do this:** with a pattern of 64 steps, keep a phrase. The screen says KEPT 3 NOTES, and shows an empty steps 1-16.
 - **What the lesson does:** says to press OCT+ or OCT- to find them.
 - **A question for the firmware:** could it turn to the page with the first kept note?
+
+## From lessons 9 and 10
+
+### 13. SECTION jumps to the wrong part once a LOOP has come round
+
+- **Do this:** an eight-bar song with INTRO at bar 1, DUB at bar 3 and VERSE at bar 5. Choose LOOP and press PLAY. During
+  bar 3 the *second* time round, choose SECTION (HOME + LFO).
+- **Expected:** bars 3 and 4 go round, as they do when you choose it the first time round.
+- **Happens:** it plays bars 5 to 8 round and round. I tried it at bars 9, 10, 11, 12, 13, 19 and 20 of playing, and it
+  always goes to the last part of the song. The first time round, every bar I tried worked.
+- **Likely cause (from reading `song_line()` in `app/engine/engine.c`, not proven):** when LOOP wraps, `song_shift` isn't
+  moved on, so in SECTION `pos` is past `len`, and `pos >= len` is taken as "the end of the song's last section".
+- **What lesson 10 does:** says to stop, play from the start, and choose SECTION the first time the part comes by.
+
+### 14. The old song's name tags stay on a new recording
+
+- **Do this:** put DUB on bar 3. Record a new song from bar 1.
+- **Happens:** DUB is still on bar 3 of the new song, where it means nothing.
+- **What lesson 10 does:** says so under "If something goes wrong", and starts the challenge clean.
+
+### 15. PRESET doesn't count from the scene you've just stored
+
+- **Do this:** call back scene 1, turn the Big Knob, store that as scene 3, and turn PRESET one click left.
+- **Expected:** scene 2, since the desk is scene 3 now.
+- **Happens:** scene 3 again. PRESET counts from the last scene called back (1), so left goes round to the last one.
+
+### 16. Storing over a scene can't be undone
+
+- **Do this:** store scene 1, change the desk, store scene 1 again, and press HOME + REC.
+- **Happens:** it says UNDO, but takes back the change on the desk. Scene 1 is still the new one. The manual lists "a
+  scene" among the things undo takes back, which reads as if this would work.

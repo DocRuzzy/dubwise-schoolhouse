@@ -1,0 +1,194 @@
+# Lesson 10, Building a song: the lesson's steps, performed in the Dubwise simulator.
+# At 75 BPM a beat is 0.8 s and a bar is 3.2 s. White 4 is w3 here, White 10 is w9, Black 4 is b3.
+wait 900
+listen
+# step 1: stopped, on the desk: REC, and it waits for PLAY
+tap REC
+said SONG CAPTURE ON
+wait 200
+shot 1-armed.png
+# step 2: eight bars: the bass out for bars 3 and 4, the snare thrown in bars 6 and 8, then stop
+tap PLAY
+wav 2-the-dub.wav
+wait 3960
+tapkey w3
+wait 2510
+expect eng.ch4.mute 1
+shot 2-capturing.png
+wait 3800
+tapkey w3
+wait 6870
+key w9 down 100
+wait 500
+key w9 up
+wait 5896
+key w9 down 100
+wait 500
+key w9 up
+wait 1036
+tap PLAY
+wait 2500
+wavstop
+# step 3: REC again: the song is as long as you played
+tap REC
+said SONG CAPTURE OFF
+expect ui.song.len 8
+# step 4: HOME + LFO once: ONCE; it plays the dub back with no hands, and stops
+press HOME
+wait 100
+tap LFO
+release HOME
+said SONG ONCE
+wait 100
+shot 4-once.png
+tap PLAY
+wait 6560
+expect eng.ch4.mute 1
+wait 6400
+expect eng.ch4.mute 0
+wait 4500
+expect eng.ch2.throw 1
+shot 4-ghost-hand.png
+wait 8900
+expect t_playing 0
+wait 2000
+# step 5: the scenes page: KNOB 1 picks the bar, a black key puts a name on it
+tap HOME
+wait 200
+shot 5-page.png
+tapkey b0
+said MARKER INTRO AT BAR 1
+turn K1 2
+tapkey b3
+said MARKER DUB AT BAR 3
+turn K1 2
+tapkey b1
+said MARKER VERSE AT BAR 5
+wait 100
+shot 5-markers.png
+# step 6: HOME + LFO again: LOOP; after bar 8 it's bar 1
+tap HOME
+wait 100
+press HOME
+wait 100
+tap LFO
+release HOME
+said SONG LOOP
+tap PLAY
+wait 25760
+expect song_bar 1
+# step 7: play it again, and HOME + LFO during the DUB part: SECTION; bars 3 and 4 go round until you choose something
+# else (from the start: once LOOP has come round, SECTION goes to the wrong part, finding 13)
+tap PLAY
+wait 2500
+tap PLAY
+wait 7160
+expect song_bar 3
+press HOME
+wait 100
+tap LFO
+release HOME
+said SONG SECTION
+wait 100
+shot 7-section.png
+wav 7-section.wav
+wait 2316
+expect song_bar 4
+wait 3200
+expect song_bar 3
+wait 3200
+expect song_bar 4
+wait 3200
+expect song_bar 3
+wait 6200
+wavstop
+tap PLAY
+wait 2500
+press HOME
+wait 100
+tap LFO
+release HOME
+said SONG OFF
+# challenge: from a new project (old name tags would stay), sixteen bars: the bass out for bars 9 to 12, throws, a siren
+wait 100
+tap GLO
+turn K1 -1
+said NEW PROJECT
+turn K2 1
+wait 300
+turn K2 1
+wait 400
+said ONE DROP, 75 BPM
+tap HOME
+wait 100
+tap REC
+said SONG CAPTURE ON
+tap PLAY
+wav c-sixteen-bars.wav
+wait 10920
+key w9 down 100
+wait 500
+key w9 up
+wait 11736
+tapkey w3
+wait 6870
+key w9 down 100
+wait 500
+key w9 up
+wait 1336
+key b5 down 90 40
+wait 1200
+key b5 up
+wait 2796
+tapkey w3
+wait 13270
+key w9 down 100
+wait 500
+key w9 up
+wait 1036
+tap PLAY
+wait 2500
+wavstop
+tap REC
+expect ui.song.len 16
+expect song_mark3 0
+# then (the cursor still on bar 5) DUB at bar 9 and VERSE at bar 13, LOOP, and SECTION during bar 9: bars 9 to 12 go round, with a siren on top
+tap HOME
+wait 100
+turn K1 4
+tapkey b3
+said MARKER DUB AT BAR 9
+turn K1 4
+tapkey b1
+said MARKER VERSE AT BAR 13
+tap HOME
+press HOME
+wait 100
+tap LFO
+wait 100
+tap LFO
+release HOME
+said SONG LOOP
+tap PLAY
+wait 26360
+press HOME
+wait 100
+tap LFO
+release HOME
+said SONG SECTION
+wait 11816
+wav c-over-the-top.wav
+expect song_bar 9
+wait 3200
+key b6 down 90 30
+wait 1600
+key b6 up
+wait 8196
+expect song_bar 9
+wavstop
+tap PLAY
+wait 1000
+#wav 2-the-dub.wav peak<-1 rms>-45
+#wav 7-section.wav peak<-1 rms>-45
+#wav c-sixteen-bars.wav peak<-1 rms>-45
+#wav c-over-the-top.wav peak<-1 rms>-45

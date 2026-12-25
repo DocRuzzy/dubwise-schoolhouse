@@ -6,8 +6,8 @@ dubwise-fm. Nothing here has been changed there.
 Findings 1 to 8 were seen in the simulator on **v0.11.0-beta**, not on a real FM-1.
 
 The answers are in dubwise-fm's `docs/schoolhouse-questions.md` (2026-12-24). "Fixed" below means fixed in v0.11.2-beta.
-Findings 9 to 16 came later, on v0.11.2-beta, and only finding 11 has been taken to
-dubwise-fm (question 8 there).
+Findings 9 to 17 came later, on v0.11.2-beta. Findings 11 and 13 have been taken to dubwise-fm
+(questions 8 and 9 there), and the others haven't.
 
 ## Behaviour
 
@@ -152,3 +152,14 @@ On LEAD BANK 1, the value MELODICA touches the next value, so it reads MELODICA6
 - **Do this:** store scene 1, change the desk, store scene 1 again, and press HOME + REC.
 - **Happens:** it says UNDO, but takes back the change on the desk. Scene 1 is still the new one. The manual lists "a
   scene" among the things undo takes back, which reads as if this would work.
+
+## From lesson 12
+
+### 17. While a song plays back, the screen says mutes are CUED that never land
+
+- **Do this:** record a song that starts with channels 5 and 6 muted, brings them in at bar 5, and ends with them muted
+  again. Choose ONCE and press PLAY.
+- **Expected:** from bar 5 the screen shows the desk as it sounds.
+- **Happens:** the sound is right, but whenever the song differs from the desk you left, the screen says CUED 5 6, LANDS
+  IN 1 BAR, with boxes 5 and 6 flashing, bar after bar. Nothing is cued, and nothing lands.
+- **What lesson 12 does:** says to ignore it, under "If something goes wrong".

@@ -1,0 +1,171 @@
+# Lesson 11, Sounds: the lesson's steps, performed in the Dubwise simulator.
+# At 75 BPM a bar is 3.2 s. ALGO is the ALGORITHM knob; White 7 is w6 here; White 10, 12 and 14 are A, C and E.
+wait 900
+listen
+# step 1: start the band; ALGORITHM moves the yellow line from the kick to the bass
+tap PLAY
+wait 1560
+turn ALGO 3 300
+said FOCUS BASS
+expect focus 4
+wait 100
+shot 1-focus.png
+# step 2: EDIT opens the bass's sound
+wait 1400
+tap EDIT
+said SOUND BASS MAIN
+wait 100
+shot 2-sound.png
+# step 3: PRESET steps through the ready-made sounds: INIT is the one you had, then STEPPERS, TUBBYS, and two more to
+# BLACKARK
+wait 2220
+wav 3-bass-sounds.wav
+wait 6100
+turn PRESET 1
+said BASS INIT
+turn PRESET 1
+said BASS STEPPERS
+wait 100
+shot 3-steppers.png
+wait 6220
+turn PRESET 1
+said BASS TUBBYS
+wait 6320
+turn PRESET 2
+said BASS BLACKARK
+wait 6460
+wavstop
+# step 4: the four knobs change it: TONE up, and the name gets a star
+wav 4-tone.wav
+wait 1600
+turn K1 30 60
+said TONE 28
+wait 100
+shot 4-tone.png
+wait 6100
+wavstop
+# step 5: ALGORITHM to the lead, PRESET to BRASS
+turn ALGO 3 200
+said FOCUS LEAD
+turn PRESET 2 300
+said LEAD BRASS
+wait 100
+shot 5-brass.png
+# step 6: HOME, the lead's keyboard and the lock, and the three notes, on brass
+tap HOME
+wait 1920
+key w6 down
+wait 300
+tap REC
+wait 100
+key w6 up
+wait 100
+said KEYS NOT MUTED
+press HOME
+wait 50
+tap ARP
+release HOME
+said LOCK ON
+wait 882
+wav 6-brass.wav
+wait 1500
+key w9 down 110
+wait 598
+key w9 up
+wait 198
+key w11 down 110
+wait 598
+key w11 up
+wait 198
+key w13 down 110
+wait 198
+expect ch7_db >-60
+wait 1000
+key w13 up
+wait 1998
+wavstop
+# step 7: the lead's own settings: EDIT twice for INST, KNOB 1 to HORN; EDIT twice more for SECTION, KNOB 1 to 3RDS
+tap HOME
+wait 100
+tap EDIT
+wait 200
+tap EDIT
+turn K1 2 200
+said INST HORN
+wait 100
+shot 7-horn.png
+tap EDIT
+wait 200
+tap EDIT
+wait 200
+turn K1 2 200
+said SECTION 3RDS
+wait 100
+shot 7-section.png
+tap HOME
+wait 100
+key w6 down
+wait 300
+tap REC
+wait 100
+key w6 up
+wait 3736
+wav 7-horns.wav
+wait 1500
+key w9 down 110
+wait 398
+expect sec_note1 >0
+wait 200
+key w9 up
+wait 198
+key w11 down 110
+wait 598
+key w11 up
+wait 198
+key w13 down 110
+wait 1198
+key w13 up
+wait 1998
+wavstop
+tap PLAY
+wait 2500
+# challenge: the new bass and the horns: lesson 7's tune, its last notes thrown, and the bars between left alone
+tap PLAY
+wav c-new-clothes.wav
+wait 3160
+key w9 down 110
+wait 598
+key w9 up
+wait 198
+key w11 down 110
+wait 598
+key w11 up
+wait 198
+key w13 down 115
+wait 100
+tap FX
+wait 700
+key w13 up
+wait 10316
+key w13 down 110
+wait 598
+key w13 up
+wait 198
+key w11 down 110
+wait 598
+key w11 up
+wait 198
+key w9 down 115
+wait 100
+tap FX
+wait 700
+key w9 up
+wait 7116
+tap PLAY
+wait 2500
+wavstop
+#wav 3-bass-sounds.wav peak<-1 rms>-45
+#wav 4-tone.wav peak<-1 rms>-45
+#wav 6-brass.wav peak<-1 rms>-45
+#wav 7-horns.wav peak<-1 rms>-45
+#wav c-new-clothes.wav peak<-1 rms>-45

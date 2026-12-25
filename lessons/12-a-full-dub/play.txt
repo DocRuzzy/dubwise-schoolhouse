@@ -1,0 +1,211 @@
+# Lesson 12, A full dub, start to finish: the lesson's steps, performed in the Dubwise simulator.
+# At 75 BPM a beat is 0.8 s and a bar is 3.2 s; forty bars are 2 min 8 s. White 10 is w9 here, Black 1 is b0.
+wait 900
+listen
+# step 1: stopped: a longer and louder echo
+turn K2 12
+said FB 5.2s
+turn K3 10
+said ECHO 120
+# step 2: scene 1 is everybody, scene 2 is drums and bass; the desk is left on scene 2
+tap HOME
+wait 100
+press SAVE
+wait 50
+tapkey w0
+release SAVE
+said SCENE 1 STORED
+tap HOME
+wait 100
+tapkey w4
+wait 200
+tapkey w5
+wait 400
+tap HOME
+wait 100
+press SAVE
+wait 50
+tapkey w1
+release SAVE
+said SCENE 2 STORED
+wait 200
+tapkey w1
+wait 200
+shot 2-scenes.png
+tap HOME
+wait 300
+expect eng.ch5.mute 1
+# step 3: the hard bar, practised: four clicks up, then OFF and Black 1 on the one
+tap PLAY
+wav 3-climb.wav
+wait 3160
+turn SELECT 4 800
+key b0 down 110
+turn SELECT -5 15
+key b0 up
+expect eng.hpf 0
+expect crashes 1
+wait 3121
+# step 4: the other one: the snare thrown, Black 5 until the one
+wait 3200
+wavstop
+wav 4-drop.wav
+wait 1360
+key w9 down 110
+wait 500
+key w9 up
+wait 50
+key b4 down 110 127
+wait 1284
+key b4 up
+wait 3198
+wavstop
+tap PLAY
+wait 3000
+# step 5: the dub, recorded: forty bars
+tap REC
+said SONG CAPTURE ON
+tap PLAY
+wav 5-the-dub.wav
+# 1-4 drums and bass; 5-8 everybody
+wait 10360
+turn PRESET -1
+wait 2520
+expect eng.ch5.mute 0
+# 9-12 the bass out, the snare thrown in 12
+wait 10200
+tapkey w3
+wait 2510
+expect eng.ch4.mute 1
+wait 10200
+tapkey w3
+wait 470
+key w9 down 110
+wait 500
+key w9 up
+# 13-16 the bass back, with a crash
+wait 1336
+tapkey b0 110
+wait 110
+expect eng.ch4.mute 0
+# 17-20 drums and bass; throws in 18 and 20, a siren in 19
+wait 10200
+turn PRESET 1
+wait 2520
+expect eng.ch5.mute 1
+wait 4360
+key w9 down 110
+wait 500
+key w9 up
+wait 1336
+key b5 down 90 60
+wait 1600
+key b5 up
+wait 2396
+turn PRESET -1
+wait 480
+key w9 down 110
+wait 500
+key w9 up
+# 21-24 everybody, and the climb in 24
+wait 1536
+expect eng.ch5.mute 0
+wait 9400
+turn SELECT 4 800
+# 25-28 OFF, the crash and the weight; the horn in 26
+key b0 down 110
+turn SELECT -5 15
+key b0 up
+expect eng.hpf 0
+wait 3121
+tapkey b8
+# 29-32 the drop in 32
+wait 20470
+shot 5-dubbing.png
+key w9 down 110
+wait 500
+key w9 up
+wait 50
+key b4 down 110 127
+wait 1284
+key b4 up
+# 33-36 everybody, one last time; 37-40 drums and bass, the last throw, and stop
+wait 10398
+turn PRESET 1
+wait 2520
+expect eng.ch5.mute 1
+wait 10760
+key w9 down 110
+wait 500
+key w9 up
+wait 736
+tap PLAY
+wait 6000
+wavstop
+tap REC
+said SONG CAPTURE OFF
+expect ui.song.len 40
+# step 6: ONCE plays it back: the same moves in the same bars, and it stops by itself
+press HOME
+wait 100
+tap LFO
+release HOME
+said SONG ONCE
+tap PLAY
+wait 3360
+expect eng.ch5.mute 1
+wait 9600
+expect eng.ch5.mute 0
+wait 12800
+expect eng.ch4.mute 1
+wait 12800
+expect eng.ch4.mute 0
+expect crashes 4
+wait 12800
+expect eng.ch5.mute 1
+wait 6800
+shot 6-playing-back.png
+wait 18400
+expect eng.hpf >0
+wait 600
+expect eng.hpf 0
+wait 24200
+expect eng.wet 1
+wait 27400
+expect t_playing 0
+# step 7: slot 1
+tap GLO
+wait 100
+turn K1 -6
+said SAVE TO SLOT TO 1 (EMPTY)
+tap SAVE
+wait 500
+said SLOT 1 SAVED
+tap HOME
+wait 100
+# extra: the rewind: HOME + PLAY, and the tune comes again from bar 1
+press HOME
+wait 100
+tap LFO
+tap LFO
+tap LFO
+release HOME
+said SONG OFF
+tap PLAY
+wav x-rewind.wav
+wait 6360
+press HOME
+tap PLAY
+release HOME
+said REWIND
+wait 100
+shot x-rewind.png
+wait 7000
+expect t_playing 1
+wavstop
+tap PLAY
+wait 1000
+#wav 3-climb.wav peak<-1 rms>-45
+#wav 4-drop.wav peak<-1 rms>-45
+#wav 5-the-dub.wav peak<-1 rms>-45
+#wav x-rewind.wav peak<-1 rms>-45

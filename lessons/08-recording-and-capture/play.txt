@@ -1,0 +1,215 @@
+# Lesson 8, Recording and capture: the lesson's steps, performed in the Dubwise simulator.
+# At 75 BPM a beat is 0.8 s and a bar is 3.2 s. White 7 is w6 here; White 10, 12 and 14 are A, C and E.
+wait 900
+listen
+# step 1: start the band, open the lead's keyboard, and turn the lock on
+tap PLAY
+wait 460
+key w6 down
+wait 298
+tap REC
+wait 100
+key w6 up
+wait 100
+said KEYS NOT MUTED
+press HOME
+wait 50
+tap ARP
+release HOME
+said LOCK ON
+# step 2: REC in bar 2 waits for the next one, counting down; bar 3 is recorded, stops by itself, and loops
+wait 3384
+tap REC
+said REC ON THE ONE
+expect rec 1
+wait 320
+shot 2-waiting.png
+wait 900
+wav 2-record.wav
+wait 500
+key w9 down 100
+wait 598
+key w9 up
+wait 198
+key w11 down 100
+wait 598
+key w11 up
+wait 198
+key w13 down 100
+wait 598
+key w13 up
+said RECORDING
+expect rec 2
+shot 2-recording.png
+wait 1098
+expect rec 0
+expect recorded 3
+said LOOP RECORDED
+shot 2-loop.png
+wait 6300
+wavstop
+expect ch7_db >-120
+# step 3: HOME + REC takes the whole pass back
+press HOME
+wait 100
+tap REC
+release HOME
+said UNDO
+wait 100
+# step 4: HOME + OCT+, twice, makes the lead's pattern four bars long: that's also how far back SAVE + REC reaches
+press HOME
+wait 100
+tap OCT+
+said DOUBLED 32 STEPS
+wait 200
+tap OCT+
+release HOME
+said DOUBLED 64 STEPS
+wait 100
+shot 4-doubled.png
+# step 5: a phrase in bar 7 with nothing recording, and SAVE + REC in bar 8 keeps it; it comes round again in bar 11
+wait 2152
+wav 5-keep.wav
+wait 200
+key w13 down 100
+wait 598
+key w13 up
+wait 198
+key w11 down 100
+wait 598
+key w11 up
+wait 198
+key w9 down 100
+wait 598
+key w9 up
+expect rec 0
+wait 1898
+press SAVE
+wait 150
+tap REC
+release SAVE
+said KEPT 3 NOTES
+wait 100
+shot 5-kept.png
+# (they're in the third bar of the four: OCT+ turns the page of 16 steps)
+tap OCT+
+wait 100
+tap OCT+
+wait 100
+shot 5-found.png
+wait 11606
+wavstop
+expect recorded 6
+# step 6: stop, HOME, GLO, KNOB 1 left to SAVE TO SLOT, SAVE
+tap PLAY
+wait 3000
+tap HOME
+wait 100
+tap GLO
+said SETUP
+wait 100
+turn K1 -6
+said SAVE TO SLOT TO 1 (EMPTY)
+wait 100
+shot 6-slot.png
+tap SAVE
+wait 500
+said SLOT 1 SAVED
+# step 7: wipe it (NEW PROJECT), then load slot 1 back
+turn K1 5
+said NEW PROJECT
+turn K2 1
+wait 300
+said AGAIN TO CONFIRM
+turn K2 1
+wait 400
+said ONE DROP, 75 BPM
+tap HOME
+wait 100
+tap PLAY
+wait 6860
+expect ch7_db -120
+wait 1100
+tap PLAY
+wait 2500
+tap GLO
+wait 100
+turn K1 -4
+said LOAD SLOT SLOT 1 (SAVED)
+tap SAVE
+wait 700
+said AGAIN TO CONFIRM
+tap SAVE
+wait 700
+said SLOT 1 LOADED
+tap HOME
+wait 100
+tap PLAY
+wav 7-back.wav
+wait 12960
+wavstop
+tap PLAY
+wait 2500
+# challenge: clear the lead (HOME + OCT-; it stays four bars long), play in bars 3 and 4 with nothing
+# recording, keep it in bar 5, stop, and save it to slot 2
+key w6 down
+wait 300
+tap REC
+key w6 up
+wait 100
+press HOME
+wait 100
+tap OCT-
+release HOME
+said LEAD A CLEARED
+wait 100
+tap PLAY
+wav c-keep-it.wav
+wait 6360
+key w9 down 100
+wait 598
+key w9 up
+wait 198
+key w11 down 100
+wait 598
+key w11 up
+wait 198
+key w13 down 100
+wait 598
+key w13 up
+wait 998
+key w13 down 100
+wait 598
+key w13 up
+wait 198
+key w14 down 100
+wait 598
+key w14 up
+wait 198
+key w11 down 100
+wait 598
+key w11 up
+wait 1798
+press SAVE
+wait 150
+tap REC
+release SAVE
+said KEPT 6 NOTES
+wait 12066
+wavstop
+tap PLAY
+wait 2500
+tap HOME
+wait 100
+tap GLO
+wait 100
+turn K1 -1
+turn K2 1
+said TO 2 (EMPTY)
+tap SAVE
+wait 500
+said SLOT 2 SAVED
+#wav 2-record.wav peak<-1 rms>-45
+#wav 5-keep.wav peak<-1 rms>-45
+#wav 7-back.wav peak<-1 rms>-45
+#wav c-keep-it.wav peak<-1 rms>-45

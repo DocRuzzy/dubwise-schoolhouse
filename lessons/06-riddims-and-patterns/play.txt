@@ -1,0 +1,135 @@
+# Lesson 6, Riddims and patterns: the lesson's steps, performed in the Dubwise simulator.
+# At 75 BPM a beat is 0.8 s and a bar is 3.2 s. White 1 is w0 here (the script counts from 0).
+wait 900
+listen
+# step 1: start the band, then SEQ opens the steps
+tap PLAY
+wait 500
+tap SEQ
+said STEPS KICK
+wait 2580
+# step 2: read a row: the kick's only step is 9, which is beat three (now at bar 2)
+wait 1700
+expect step1_9 >0
+expect step1_1 0
+shot 2-steps.png
+wait 1500
+# step 3: KNOB 4 loads riddims, which start on the next one (bar 3, early): ROCKERS, then STEPPERS, then ONE DROP again
+wav 3-riddims.wav
+wait 200
+turn K4 1
+said RIDDIM ROCKERS
+wait 100
+shot 3-rockers.png
+wait 6020
+turn K4 1
+said RIDDIM STEPPERS
+expect step1_5 >0
+wait 6320
+turn K4 -2
+said RIDDIM ONE DROP
+wait 3040
+expect step1_5 0
+wait 3200
+wavstop
+# step 4: White 3 adds a kick on step 3, and takes it off again
+tapkey w2
+said STEP 3 ON
+expect step1_3 >0
+wait 100
+shot 4-step-on.png
+wav 4-extra-kick.wav
+wait 6400
+wavstop
+tapkey w2
+wait 50
+expect step1_3 0
+wait 3000
+# step 5: copy the kick's A into B (SAVE + White 2), then go to B (HOME + White 2)
+press SAVE
+wait 100
+tapkey w1
+release SAVE
+said COPIED KICK B FROM A
+wait 300
+press HOME
+wait 100
+tapkey w1
+release HOME
+said KICK B ON THE LINE
+wait 3400
+expect ui.ch1.pat 1
+# step 6: change B: White 3 on. A hasn't got it.
+tapkey w2
+wait 50
+expect step1_3 >0
+said STEP 3 ON
+wait 100
+shot 6-b.png
+wait 500
+# step 7: from the desk, hold White 1 and turn PRESET: left for A, right for B, on the line, and the kick isn't muted
+tap HOME
+said DUB PAGE
+wait 100
+key w0 down
+wait 200
+turn PRESET -1
+said KICK A ON THE LINE
+wait 60
+shot 7-waiting.png
+key w0 up
+wait 3400
+expect eng.ch1.pat 0
+expect eng.ch1.mute 0
+key w0 down
+wait 200
+turn PRESET 1
+said KICK B ON THE LINE
+key w0 up
+wait 3400
+expect eng.ch1.pat 1
+key w0 down
+wait 200
+turn PRESET -1
+key w0 up
+wait 100
+tap PLAY
+wait 3000
+expect eng.ch1.pat 0
+# challenge: three bars of A, one of B, twice. B is chosen during bar 3, A again during bar 4
+tap PLAY
+wav c-a-a-a-b.wav
+wait 6800
+key w0 down
+wait 200
+turn PRESET 1
+key w0 up
+wait 1200
+expect eng.ch1.pat 0
+wait 1718
+expect eng.ch1.pat 1
+key w0 down
+wait 200
+turn PRESET -1
+key w0 up
+wait 2918
+expect eng.ch1.pat 0
+wait 6400
+key w0 down
+wait 200
+turn PRESET 1
+key w0 up
+wait 5716
+tap PLAY
+wait 2500
+wavstop
+# extra: on the steps page the black keys pick a player: Black 4 is the bass, with its notes
+tap SEQ
+wait 100
+tapkey b3
+said STEPS BASS
+wait 100
+shot x-bass.png
+#wav 3-riddims.wav peak<-1 rms>-45
+#wav 4-extra-kick.wav peak<-1 rms>-45
+#wav c-a-a-a-b.wav peak<-1 rms>-45

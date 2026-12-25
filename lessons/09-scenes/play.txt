@@ -1,0 +1,121 @@
+# Lesson 9, Scenes: the lesson's steps, performed in the Dubwise simulator.
+# At 75 BPM a bar is 3.2 s. White 1 is w0 here. HOME on the desk opens the scenes page, and HOME there goes back.
+wait 900
+listen
+# step 1: start the band, and open the scenes page
+tap PLAY
+wait 760
+tap HOME
+wait 100
+expect page 5
+shot 1-page.png
+# step 2: the desk with everybody playing is scene 1
+press SAVE
+wait 100
+tapkey w0
+release SAVE
+said SCENE 1 STORED
+wait 100
+shot 2-stored.png
+# step 3: back to the desk; the skank and the organ out, on the one of bar 3
+wait 1926
+tap HOME
+said DUB PAGE
+wait 200
+tapkey w4
+wait 150
+tapkey w5
+wait 2790
+expect eng.ch5.mute 1
+expect eng.ch6.mute 1
+# step 4: that's scene 2
+tap HOME
+wait 100
+press SAVE
+wait 100
+tapkey w1
+release SAVE
+said SCENE 2 STORED
+wait 100
+shot 4-two.png
+# step 5: White 1 brings the first scene back on the next one, and White 2 the second
+wait 3026
+wav 5-swap.wav
+tapkey w0
+wait 100
+said SCENE 1
+expect eng.ch5.mute 1
+shot 5-waiting.png
+wait 2710
+expect eng.ch5.mute 0
+expect eng.ch6.mute 0
+wait 3500
+tapkey w1
+wait 2810
+expect eng.ch5.mute 1
+wait 3500
+wavstop
+# step 6: a third, with the Big Knob: scene 1's desk, five clicks up
+tapkey w0
+wait 2810
+expect eng.ch5.mute 0
+tap HOME
+wait 100
+turn SELECT 5
+said BIG KNOB 500 HZ
+tap HOME
+wait 100
+press SAVE
+wait 100
+tapkey w2
+release SAVE
+said SCENE 3 STORED
+wait 100
+# step 7: scene 1 first; then on the desk PRESET steps through them, on the line: right to 2, to 3, and round to 1
+tapkey w0
+wait 2056
+expect eng.hpf 0
+tap HOME
+said DUB PAGE
+wait 1320
+wav 7-preset.wav
+wait 2000
+turn PRESET 1
+said SCENE 2
+wait 100
+shot 7-preset.png
+wait 2820
+expect eng.ch5.mute 1
+wait 3400
+turn PRESET 1
+said SCENE 3
+wait 2920
+expect eng.ch5.mute 0
+expect eng.hpf 20
+wait 3400
+turn PRESET 1
+said SCENE 1
+wait 2920
+expect eng.hpf 0
+wait 4000
+wavstop
+tap PLAY
+wait 3000
+# challenge: four bars of scene 1, four of scene 2, four of scene 1, each chosen in the bar before
+tap PLAY
+wav c-four-four-four.wav
+wait 10360
+turn PRESET 1
+wait 2520
+expect eng.ch5.mute 1
+wait 10200
+turn PRESET -1
+wait 2520
+expect eng.ch5.mute 0
+wait 12540
+tap PLAY
+wait 2500
+wavstop
+#wav 5-swap.wav peak<-1 rms>-45
+#wav 7-preset.wav peak<-1 rms>-45
+#wav c-four-four-four.wav peak<-1 rms>-45

@@ -80,6 +80,7 @@ details { margin-top: 1.5rem; }
 summary { font-weight: 700; color: var(--link); cursor: pointer; padding-block: 0.5rem; }
 .next { margin-top: 2.5rem; font-size: 1.375rem; font-weight: 700; }
 
+footer { border-top: 3px solid var(--amber); max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; }
 .print { margin-top: 0.75rem !important; }
 main .print { font-size: 1.125rem; margin-top: 1.5rem !important; }
 .bars { border-collapse: collapse; width: 100%; max-width: 34rem; table-layout: fixed; margin-block: 0.5rem 1rem; font-size: 1rem; line-height: 1.2; }
@@ -98,7 +99,7 @@ main .print { font-size: 1.125rem; margin-top: 1.5rem !important; }
   .top h1 { font-size: 30pt; margin-block: 0 2mm; }
   .idea { font-size: 13pt; }
   .checked { font-size: 9pt; margin-top: 2mm !important; }
-  .top p:has(> a), .print, .next, audio { display: none; }
+  .top p:has(> a), .print, .next, footer, audio { display: none; }
   .qr { display: flex; gap: 4mm; align-items: center; margin-top: 4mm; }
   .qr svg { flex: none; width: 20mm; height: 20mm; }
   main section, details { padding-block: 4mm 0; margin: 0; }

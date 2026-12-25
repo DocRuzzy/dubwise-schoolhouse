@@ -2,7 +2,7 @@
 
 Twelve lessons, one new idea each. No lesson is written until this plan is approved.
 
-Checked against: **Dubwise v0.11.2-beta**, in the simulator. [What was checked](#what-was-checked-and-what-wasnt) is at
+Checked against: **Dubwise v0.12.0-beta**, in the simulator. [What was checked](#what-was-checked-and-what-wasnt) is at
 the end.
 
 ## How the course works
@@ -202,7 +202,7 @@ a siren, and an ending.
 ## What was checked, and what wasn't
 
 **Checked in the simulator.** The files in [`plan/checks`](checks) press the main buttons each lesson relies on, and all
-twelve pass on v0.11.2-beta. They show that the moves work in this order from a fresh start. They are not the
+twelve pass on v0.12.0-beta. They show that the moves work in this order from a fresh start. They are not the
 lesson scripts, which come with each lesson, with pictures and sound. To run them: `plan/checks/run.sh PATH_TO_DUBWISE_FM`.
 
 **Not checked:**

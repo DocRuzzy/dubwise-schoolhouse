@@ -116,6 +116,20 @@ wait 12540
 tap PLAY
 wait 2500
 wavstop
+# if something goes wrong: a store over a scene can be undone
+tap HOME
+wait 100
+press SAVE
+wait 50
+tapkey w1
+release SAVE
+said SCENE 2 STORED
+wait 300
+press HOME
+wait 50
+tap REC
+release HOME
+said UNDO SCENE 2 AS IT WAS
 #wav 5-swap.wav peak<-1 rms>-45
 #wav 7-preset.wav peak<-1 rms>-45
 #wav c-four-four-four.wav peak<-1 rms>-45

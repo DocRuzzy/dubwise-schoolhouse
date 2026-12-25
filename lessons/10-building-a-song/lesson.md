@@ -56,13 +56,13 @@ picture: 5-markers.png | Three name tags on an eight-bar song
 
 ## Step 6: Round and round
 say: Hold HOME and tap LFO once more, and it says LOOP. Now the song goes back to the start when it ends, for ever, or until dinner.
-hands: Tap [HOME] to go back to the desk. Hold [HOME], tap [LFO] once, and let go of both. Tap [PLAY] and listen until it comes round. Then tap [PLAY] to stop.
+hands: Tap [HOME] to go back to the desk. Hold [HOME], tap [LFO] once, and let go of both. Tap [PLAY] and listen until it comes round. Leave it playing.
 screen: The top line says SONG LOOP, and LOOP shows at the top while it plays.
 hear: Eight bars, and then the same eight bars again.
 
 ## Step 7: Loop only the good bit
-say: And now the trick. Play it from the start, and when your DUB part comes, in bar 3, choose the last setting, SECTION. A section is one part, from its name tag to the next one. The song stays in that part, bars 3 and 4, round and round, with your moves in it. The bass never comes home. Poor bass.
-hands: Tap [PLAY]. In bar 3, hold [HOME], tap [LFO] once, and let go of both.
+say: And now the trick. Wait until your DUB part comes round again, in bar 3, and choose the last setting, SECTION. A section is one part, from its name tag to the next one. The song stays in that part, bars 3 and 4, round and round, with your moves in it. The bass never comes home. Poor bass.
+hands: In bar 3, hold [HOME], tap [LFO] once, and let go of both.
 screen: The top line says SONG SECTION, and SECT shows at the top.
 hear: The two bars without the bass, again and again.
 picture: 7-section.png | SECTION: only the DUB part goes round
@@ -80,8 +80,7 @@ sound: c-over-the-top | The dub going round, with a siren on top
 
 ## If something goes wrong
 text: **PLAY only gives me the plain band.** The song is set to OFF. Hold [HOME] and tap [LFO] until it says ONCE.
-text: **SECTION jumped to the wrong part.** That happens when the song has already come round once. Tap [PLAY] to stop, then play from the start, and choose SECTION the first time your part comes by.
-text: **There are name tags I didn't put there.** They're from the song before. A new recording doesn't take them off. Go to that bar with [KNOB 1] and tap the same black key again.
+text: **SECTION is looping the wrong part.** It loops the part you were in when you chose it. Hold [HOME] and tap [LFO] until it says LOOP again, and choose SECTION when your part comes by.
 text: **I recorded over a good one.** Hold [HOME] and tap [REC] straight away to get it back.
 text: **It was perfect and I want to keep it.** Put it in a slot, as in lesson 8. The song goes in with everything else.
 

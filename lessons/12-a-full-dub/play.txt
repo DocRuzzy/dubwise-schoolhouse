@@ -29,8 +29,6 @@ tapkey w1
 release SAVE
 said SCENE 2 STORED
 wait 200
-tapkey w1
-wait 200
 shot 2-scenes.png
 tap HOME
 wait 300
@@ -156,6 +154,7 @@ wait 3360
 expect eng.ch5.mute 1
 wait 9600
 expect eng.ch5.mute 0
+expect ui.ch5.mute 0
 wait 12800
 expect eng.ch4.mute 1
 wait 12800

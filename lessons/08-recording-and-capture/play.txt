@@ -56,20 +56,9 @@ tap REC
 release HOME
 said UNDO
 wait 100
-# step 4: HOME + OCT+, twice, makes the lead's pattern four bars long: that's also how far back SAVE + REC reaches
-press HOME
-wait 100
-tap OCT+
-said DOUBLED 32 STEPS
-wait 200
-tap OCT+
-release HOME
-said DOUBLED 64 STEPS
-wait 100
-shot 4-doubled.png
-# step 5: a phrase in bar 7 with nothing recording, and SAVE + REC in bar 8 keeps it; it comes round again in bar 11
-wait 2152
-wav 5-keep.wav
+# step 4: a phrase in bar 7 with nothing recording; SAVE + REC in bar 8, once it's over, keeps it, and it loops
+wait 2716
+wav 4-keep.wav
 wait 200
 key w13 down 100
 wait 598
@@ -90,17 +79,11 @@ tap REC
 release SAVE
 said KEPT 3 NOTES
 wait 100
-shot 5-kept.png
-# (they're in the third bar of the four: OCT+ turns the page of 16 steps)
-tap OCT+
-wait 100
-tap OCT+
-wait 100
-shot 5-found.png
-wait 11606
+shot 4-kept.png
+wait 9000
 wavstop
 expect recorded 6
-# step 6: stop, HOME, GLO, KNOB 1 left to SAVE TO SLOT, SAVE
+# step 5: stop, HOME, GLO, KNOB 1 left to SAVE TO SLOT, SAVE
 tap PLAY
 wait 3000
 tap HOME
@@ -111,11 +94,11 @@ wait 100
 turn K1 -6
 said SAVE TO SLOT TO 1 (EMPTY)
 wait 100
-shot 6-slot.png
+shot 5-slot.png
 tap SAVE
 wait 500
 said SLOT 1 SAVED
-# step 7: wipe it (NEW PROJECT), then load slot 1 back
+# step 6: wipe it (NEW PROJECT), then load slot 1 back
 turn K1 5
 said NEW PROJECT
 turn K2 1
@@ -127,9 +110,9 @@ said ONE DROP, 75 BPM
 tap HOME
 wait 100
 tap PLAY
-wait 6860
+wait 3660
 expect ch7_db -120
-wait 1100
+wait 4300
 tap PLAY
 wait 2500
 tap GLO
@@ -145,13 +128,13 @@ said SLOT 1 LOADED
 tap HOME
 wait 100
 tap PLAY
-wav 7-back.wav
-wait 12960
+wav 6-back.wav
+wait 9660
 wavstop
 tap PLAY
 wait 2500
-# challenge: clear the lead (HOME + OCT-; it stays four bars long), play in bars 3 and 4 with nothing
-# recording, keep it in bar 5, stop, and save it to slot 2
+# challenge: clear the lead (HOME + OCT-), play in bar 3 with nothing recording, keep it in bar 4, stop, and
+# save it to slot 2
 key w6 down
 wait 300
 tap REC
@@ -165,6 +148,68 @@ said LEAD A CLEARED
 wait 100
 tap PLAY
 wav c-keep-it.wav
+wait 6360
+key w9 down 100
+wait 598
+key w9 up
+wait 198
+key w11 down 100
+wait 298
+key w11 up
+wait 98
+key w13 down 100
+wait 298
+key w13 up
+wait 98
+key w14 down 100
+wait 598
+key w14 up
+wait 1798
+press SAVE
+wait 150
+tap REC
+release SAVE
+said KEPT 4 NOTES
+wait 9000
+wavstop
+tap PLAY
+wait 2500
+tap HOME
+wait 100
+tap GLO
+wait 100
+turn K1 -1
+turn K2 1
+said TO 2 (EMPTY)
+tap SAVE
+wait 500
+said SLOT 2 SAVED
+# extra: the lead's pattern four bars long (HOME + OCT+, twice): two bars of tune, kept in the bar after
+tap HOME
+wait 100
+key w6 down
+wait 300
+tap REC
+key w6 up
+wait 100
+press HOME
+wait 100
+tap OCT-
+release HOME
+said LEAD A CLEARED
+wait 100
+press HOME
+wait 100
+tap OCT+
+said DOUBLED 32 STEPS
+wait 200
+tap OCT+
+release HOME
+said DOUBLED 64 STEPS
+wait 100
+shot x-doubled.png
+tap PLAY
+wav x-longer.wav
 wait 6360
 key w9 down 100
 wait 598
@@ -199,17 +244,8 @@ wait 12066
 wavstop
 tap PLAY
 wait 2500
-tap HOME
-wait 100
-tap GLO
-wait 100
-turn K1 -1
-turn K2 1
-said TO 2 (EMPTY)
-tap SAVE
-wait 500
-said SLOT 2 SAVED
 #wav 2-record.wav peak<-1 rms>-45
-#wav 5-keep.wav peak<-1 rms>-45
-#wav 7-back.wav peak<-1 rms>-45
+#wav 4-keep.wav peak<-1 rms>-45
+#wav 6-back.wav peak<-1 rms>-45
 #wav c-keep-it.wav peak<-1 rms>-45
+#wav x-longer.wav peak<-1 rms>-45

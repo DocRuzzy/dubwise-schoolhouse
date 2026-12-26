@@ -14,7 +14,7 @@ with a page on saving and loading after lesson 1.
 | `docs/` | The built site. Don't edit it: `tools/make.py` makes it |
 | `tools/` | The builder, and the site's style and fonts (Barlow, SIL Open Font License) |
 | `FINDINGS.md` | What the lessons showed to be confusing or wrong in Dubwise |
-| `host/` | The host character: his picture, `throwsome-drifter.jpg` (notes to come) |
+| `host/` | The host character: his picture, `throwsome-drifter.jpg`, and `CHARACTER.md`, who he is (waiting for approval) |
 
 ## Building the site
 

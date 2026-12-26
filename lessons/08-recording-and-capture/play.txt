@@ -98,41 +98,8 @@ shot 5-slot.png
 tap SAVE
 wait 500
 said SLOT 1 SAVED
-# step 6: wipe it (NEW PROJECT), then load slot 1 back
-turn K1 5
-said NEW PROJECT
-turn K2 1
-wait 300
-said AGAIN TO CONFIRM
-turn K2 1
-wait 400
-said ONE DROP, 75 BPM
 tap HOME
 wait 100
-tap PLAY
-wait 3660
-expect ch7_db -120
-wait 4300
-tap PLAY
-wait 2500
-tap GLO
-wait 100
-turn K1 -4
-said LOAD SLOT SLOT 1 (SAVED)
-tap SAVE
-wait 700
-said AGAIN TO CONFIRM
-tap SAVE
-wait 700
-said SLOT 1 LOADED
-tap HOME
-wait 100
-tap PLAY
-wav 6-back.wav
-wait 9660
-wavstop
-tap PLAY
-wait 2500
 # challenge: clear the lead (HOME + OCT-), play in bar 3 with nothing recording, keep it in bar 4, stop, and
 # save it to slot 2
 key w6 down
@@ -178,7 +145,6 @@ tap HOME
 wait 100
 tap GLO
 wait 100
-turn K1 -1
 turn K2 1
 said TO 2 (EMPTY)
 tap SAVE
@@ -246,6 +212,5 @@ tap PLAY
 wait 2500
 #wav 2-record.wav peak<-1 rms>-45
 #wav 4-keep.wav peak<-1 rms>-45
-#wav 6-back.wav peak<-1 rms>-45
 #wav c-keep-it.wav peak<-1 rms>-45
 #wav x-longer.wav peak<-1 rms>-45

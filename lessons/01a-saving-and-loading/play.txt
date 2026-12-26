@@ -1,0 +1,154 @@
+# Saving and loading: the page's steps, performed in the Dubwise simulator. White 4 is w3 here.
+wait 900
+listen
+# step 1: mute the bass, so there's something to save
+tapkey w3
+wait 200
+expect eng.ch4.mute 1
+shot 1-no-bass.png
+tap PLAY
+wav 1-no-bass.wav
+wait 6400
+tap PLAY
+wait 2000
+wavstop
+# step 2: GLO, KNOB 1 to SAVE TO SLOT (from the top, six clicks left), SAVE
+tap GLO
+wait 100
+turn K1 -6
+said SAVE TO SLOT TO 1 (EMPTY)
+wait 100
+shot 2-save.png
+tap SAVE
+wait 500
+said SLOT 1 SAVED
+# step 3: NEW PROJECT; the bass is back
+turn K1 5
+said NEW PROJECT
+turn K2 1
+wait 300
+said AGAIN TO CONFIRM
+shot 3-new.png
+turn K2 1
+wait 400
+said ONE DROP, 75 BPM
+expect eng.ch4.mute 0
+tap HOME
+wait 100
+tap PLAY
+wav 3-new.wav
+wait 6400
+tap PLAY
+wait 2500
+wavstop
+# step 4: LOAD SLOT is one line below SAVE TO SLOT (the list opens where it was left); SAVE loads
+tap GLO
+wait 100
+turn K1 -4
+said LOAD SLOT SLOT 1 (SAVED)
+wait 100
+shot 4-load.png
+tap SAVE
+wait 700
+tap SAVE
+wait 700
+said SLOT 1 LOADED
+expect eng.ch4.mute 1
+tap HOME
+wait 100
+tap PLAY
+wav 4-loaded.wav
+wait 6400
+tap PLAY
+wait 2500
+wavstop
+# step 5: the bass back, and slot 1 saved again: it asks first
+tapkey w3
+wait 200
+expect eng.ch4.mute 0
+tap GLO
+wait 100
+turn K1 -1
+said SAVE TO SLOT TO 1 (SAVED)
+tap SAVE
+wait 300
+said OVERWRITE AGAIN TO CONFIRM
+shot 5-again.png
+tap SAVE
+wait 500
+said SLOT 1 SAVED
+# challenge: a new project without the hats in slot 2; then each slot is what it should be
+turn K1 5
+turn K2 1
+wait 300
+turn K2 1
+wait 400
+said ONE DROP, 75 BPM
+tap HOME
+wait 100
+tapkey w2
+wait 200
+expect eng.ch3.mute 1
+tap GLO
+wait 100
+turn K1 -5
+turn K2 1
+said SAVE TO SLOT TO 2 (EMPTY)
+tap SAVE
+wait 500
+said SLOT 2 SAVED
+turn K1 1
+turn K2 -1
+said LOAD SLOT SLOT 1 (SAVED)
+tap SAVE
+wait 700
+tap SAVE
+wait 700
+said SLOT 1 LOADED
+expect eng.ch3.mute 0
+expect eng.ch4.mute 0
+turn K2 1
+said LOAD SLOT SLOT 2 (SAVED)
+tap SAVE
+wait 700
+tap SAVE
+wait 700
+said SLOT 2 LOADED
+expect eng.ch3.mute 1
+tap HOME
+wait 100
+tap PLAY
+wav c-slot-two.wav
+wait 6400
+tap PLAY
+wait 2500
+wavstop
+# switching off: left alone for a while, the bench is saved by itself
+wait 12000
+reboot
+wait 900
+expect eng.ch3.mute 1
+# forgot to save: NEW PROJECT, and off at once: the old music is still there; and the slots stay through it all
+# (the list opens where it was left: on LOAD SLOT)
+tap GLO
+wait 100
+turn K1 4
+said NEW PROJECT
+turn K2 1
+wait 300
+turn K2 1
+wait 400
+expect eng.ch3.mute 0
+reboot
+wait 900
+expect eng.ch3.mute 1
+tap GLO
+wait 100
+turn K1 -4
+said LOAD SLOT SLOT 2 (SAVED)
+turn K2 -1
+said LOAD SLOT SLOT 1 (SAVED)
+#wav 1-no-bass.wav peak<-1 rms>-45
+#wav 3-new.wav peak<-1 rms>-45
+#wav 4-loaded.wav peak<-1 rms>-45
+#wav c-slot-two.wav peak<-1 rms>-45

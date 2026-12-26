@@ -7,7 +7,6 @@ bring: Your FM-1. A camera is not needed.
 ## Start clean
 text: Did somebody leave the FM-1 in a state? Put it back to the start before this lesson.
 include: clean-start
-text: **Have you got music you want to keep?** Put it in a slot first, as in lesson 8.
 
 ## Step 1: Find the photo album
 say: Start the band. Now tap HOME. You know HOME as the way back to the desk. But if you're on the desk already, it takes you somewhere new. This page is called ARRANGE. Those numbers at the top are sixteen empty picture frames.
@@ -79,7 +78,7 @@ text: **The white keys mute things instead of changing the scene.** You're on th
 text: **The white keys change the scene instead of muting.** You're on the ARRANGE page. Tap [HOME] once.
 text: **PRESET went to the wrong scene.** It counts from the last scene you stored or called back. Tap the scene you want on the ARRANGE page, and count from there.
 text: **I stored over a scene I liked.** Hold [HOME] and tap [REC] to undo, and the old one is back in its frame.
-text: **My scenes were gone the next day.** Tap [SAVE] by itself to save everything, scenes included.
+text: **My scenes were gone the next day.** Tap [SAVE] by itself, on the desk, to save what you're working on, scenes included. Or put it in a slot.
 
 ## Words you met
 word: Scene | A photo of the whole desk: mutes, levels, filters and the Big Knob.

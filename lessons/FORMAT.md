@@ -4,7 +4,8 @@ One file, two uses: the page a learner reads, and the script a video is shot fro
 
 ## What a lesson is made of
 
-Each lesson is a folder, `lessons/NN-name/`:
+Each lesson is a folder, `lessons/NN-name/`. A page between two lessons has a letter, like `01a-saving-and-loading`, and no
+number on the page:
 
 | File | What it is |
 | --- | --- |

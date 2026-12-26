@@ -58,8 +58,8 @@ dd { margin: 0 0 0.6rem; }
 .lessons li::before { content: counter(n); position: absolute; left: 0; top: 0.6rem; width: 2.25rem; height: 2.25rem; border-radius: 50%;
   display: grid; place-items: center; background: var(--ink); color: var(--amber); font-size: 1.125rem; }
 .lessons li > span { display: block; font-weight: 400; font-size: 1.0625rem; }
-.lessons .later { color: var(--quiet); font-weight: 400; }
-.lessons .later::before { background: var(--wash); color: var(--quiet); }
+.lessons .between { counter-increment: none; }
+.lessons .between::before { content: "+"; background: var(--wash); color: var(--ink); }
 
 @media (min-width: 46rem) {
   .has-picture { display: grid; grid-template-columns: 1fr 260px; column-gap: 2rem; align-items: start; }

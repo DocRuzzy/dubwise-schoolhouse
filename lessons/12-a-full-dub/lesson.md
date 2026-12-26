@@ -7,7 +7,6 @@ bring: Your FM-1, headphones or a speaker, and somebody to play it to afterwards
 ## Start clean
 text: Start this one clean, so the desk matches the map.
 include: clean-start
-text: **Have you got music you want to keep?** Put it in a slot first, as in lesson 8.
 
 ## Step 1: Warm up the echo
 say: Look at you. Twelve lessons ago you were told not to touch the Big Knob. Let's set the desk. We want an echo that lasts and that you can hear, just like in lesson 5.
@@ -70,7 +69,7 @@ hear: Your two minutes, move for move. Then it stops.
 picture: 6-playing-back.png | Playing itself: the siren in bar 19, on box 8
 
 ## Step 7: Keep it
-say: Put it in a slot, before you get modest about it.
+say: Put it in a slot, before you get modest about it. If all four are full, one of them has to go. This one stays.
 hands: Tap [GLO]. Turn [KNOB 1] to SAVE TO SLOT, choose a slot with [KNOB 2], and tap [SAVE]. Tap [HOME].
 screen: The top line says SLOT 1 SAVED, or whichever slot you chose.
 hear: Nothing. That's the sound of it being safe.
